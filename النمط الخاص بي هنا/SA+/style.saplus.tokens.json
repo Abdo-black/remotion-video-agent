@@ -1,0 +1,769 @@
+{
+  "name": "SA+",
+  "code": "saplus-dark-studio",
+  "version": "1.0.0",
+  "extends": "MONTAGE AI SIGNATURE v1.0",
+  "locale": "ar-first",
+  "format": "shorts-only",
+  "tagline": "الاستوديو الداكن: إثبات بصري + شرح عربي دافي",
+  "derivedFrom": {
+    "analysis": "analysis/12-saplus-analysis.md",
+    "recipe": "SA+/recipe.md",
+    "references": "SA+/references/",
+    "sources": [
+      {
+        "id": "S1",
+        "file": "الشخصية دي اتحركت بالكود على Claude المجاني! ... .mp4",
+        "duration": 457.17,
+        "resolution": "1920x1080",
+        "role": "ستوديو/ماسكوت + كروت ملاحظات + سكة مشاهد",
+        "keep": [
+          "مشهد المكتب الداكن",
+          "ستيك فيجر بكاب برتقالي",
+          "كروت الملاحظات",
+          "سكة المشاهد السفلية",
+          "العنوان بكلمة برتقالية + أندرلاين"
+        ],
+        "drop": [
+          "القطع الجاف",
+          "الفريم الأسود الطويل",
+          "لقطة الويب كام في الخاتمة"
+        ]
+      },
+      {
+        "id": "S2",
+        "file": "كلود بيكتبلك الكود بس التصميم عادي؟ ... .mp4",
+        "duration": 70.93,
+        "resolution": "576x1024",
+        "role": "كارت إثبات أبيض + كولآوت + سكة فصول علوية",
+        "keep": [
+          "كارت السكرين شوت بحدود برتقالية",
+          "الكولآوت بوكس",
+          "سكة الفصول العلوية",
+          "كروت المهارات المروحية",
+          "الووترمارك السفلي"
+        ],
+        "drop": [
+          "التصوير العمودي 576px",
+          "القطع الجاف"
+        ]
+      },
+      {
+        "id": "S3",
+        "file": "هل Claude المجاني يقدر يطلع موشن جرافيك بنفس مستوى Claude Code؟ ... .mp4",
+        "duration": 637.5,
+        "resolution": "1920x1080",
+        "role": "هوية الاستوديو الكاملة: كونستليشن + 3D + بطاقات بيضاء + مقارنات",
+        "keep": [
+          "خطوط الكونستليشن",
+          "الماسكوت الأورب (كرة بيضاء + حلقة برتقالية)",
+          "الكارد الأبيض الدائري",
+          "المقارنة ببانلين",
+          "البيل الأبيض العلوي",
+          "شريط التقدم السفلي",
+          "صدى الفصل الضبابي"
+        ],
+        "drop": [
+          "اللقطات الطويلة الساكنة",
+          "القطع الجاف",
+          "الخطوط الرفيعة جدًا غير المقروءة على الموبايل"
+        ]
+      }
+    ]
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "aspect": "9:16",
+    "fps": 30,
+    "fpsAllowed": [
+      30,
+      60
+    ],
+    "safeArea": {
+      "top": 220,
+      "bottom": 320,
+      "sides": 96
+    },
+    "grid": {
+      "columns": 12,
+      "gutter": 24,
+      "margin": 96
+    },
+    "baseline": 8,
+    "note": "شورتس فقط. أي مخرج 16:9 مرفوض — المرجعين العريضين اتحوّلوا لتخطيط عمودي."
+  },
+  "colors": {
+    "inheritFrom": "style.tokens.json#/colors",
+    "accent": "saplus",
+    "accentLocked": true,
+    "note": "البرتقالي مقيس من الثلاث فيديوهات (median #DC751C · p90 #FF8238) → توكن جديد #F07A2A. بديل مسموح واحد فقط لو المستخدم طلبه: ember #E8641F.",
+    "palette": {
+      "bgDeep": "#141821",
+      "bg": "#1C2230",
+      "bgMid": "#262D3A",
+      "bgLift": "#2E3440",
+      "panel": "#262B36",
+      "panelAlt": "#2E3440",
+      "constellation": "rgba(244,242,237,0.055)",
+      "constellationHot": "rgba(240,122,42,0.22)",
+      "vignette": "rgba(8,10,14,0.55)",
+      "text": "#F4F2ED",
+      "textMuted": "rgba(244,242,237,0.58)",
+      "textDim": "rgba(244,242,237,0.34)",
+      "hairline": "rgba(244,242,237,0.10)",
+      "hairlineStrong": "rgba(244,242,237,0.18)",
+      "card": "#F7F6F0",
+      "cardAlt": "#EFEEE6",
+      "cardText": "#1B1E25",
+      "cardMuted": "rgba(27,30,37,0.56)",
+      "cardHairline": "rgba(27,30,37,0.10)",
+      "cardBorder": "rgba(240,122,42,0.55)",
+      "accent": "#F07A2A",
+      "accentSoft": "#FFA45E",
+      "accentDeep": "#C25A12",
+      "accentTint": "rgba(240,122,42,0.12)",
+      "onAccent": "#171A21",
+      "shadow": "0 30px 70px -20px rgba(6,8,12,0.66)",
+      "shadowSoft": "0 18px 44px -16px rgba(6,8,12,0.46)",
+      "shadowCard": "0 22px 50px -18px rgba(4,6,10,0.55)",
+      "glow": "0 0 80px rgba(240,122,42,0.28)"
+    },
+    "gradients": {
+      "bg": "radial-gradient(120% 70% at 50% 8%, #2A3140 0%, #1C2230 42%, #141821 100%)",
+      "bgWarm": "radial-gradient(70% 45% at 72% 30%, rgba(240,122,42,0.10), transparent 70%)",
+      "cardSheen": "linear-gradient(160deg, rgba(255,255,255,0.9), rgba(247,246,240,0.65))"
+    },
+    "rejectedFromSources": [
+      {
+        "source": "S1",
+        "colors": [
+          "#5A7FB0",
+          "#6E5AA8",
+          "#8C6BB1"
+        ],
+        "reason": "ألوان الكتب/الديكور في مشهد المكتب — ديكور فقط، ممنوع كلون UI"
+      },
+      {
+        "source": "S2",
+        "colors": [
+          "#0B0B0E"
+        ],
+        "reason": "أسود شاشة الكود — مش جزء من البالِتة"
+      },
+      {
+        "source": "S3",
+        "colors": [
+          "#D9D4CC",
+          "#B9B2A6"
+        ],
+        "reason": "درجات الـ 3D الرمادية — تُستخدم كـ neutral للكارد فقط، مش أكسنت"
+      }
+    ]
+  },
+  "typography": {
+    "inheritFrom": "style.tokens.json#/typography",
+    "families": [
+      "Cairo",
+      "IBM Plex Sans Arabic",
+      "Inter Tight"
+    ],
+    "visualFamilies": 2,
+    "roles": {
+      "display": {
+        "family": "Cairo",
+        "weight": 900,
+        "use": "العنوان البطل · كلمة/كلمتين"
+      },
+      "title": {
+        "family": "Cairo",
+        "weight": 800,
+        "use": "عنوان المشهد · سطر واحد"
+      },
+      "body": {
+        "family": "IBM Plex Sans Arabic",
+        "weight": 400,
+        "use": "نص الكروت والشرح"
+      },
+      "bodyStrong": {
+        "family": "IBM Plex Sans Arabic",
+        "weight": 600,
+        "use": "تأكيد داخل الكارت"
+      },
+      "latin": {
+        "family": "Inter Tight",
+        "weight": 700,
+        "use": "أرقام · كود · labels لاتينية"
+      },
+      "label": {
+        "family": "IBM Plex Sans Arabic",
+        "weight": 500,
+        "use": "label · tracking 0.10em"
+      }
+    },
+    "note": "عائلتان بصريتان: Cairo (Display) + IBM Plex/Inter Tight (Text). Inter Tight هو الرفيق اللاتيني لـ IBM Plex — مش عائلة تالتة.",
+    "scale": {
+      "hero": {
+        "size": 160,
+        "weight": 900,
+        "lineHeight": 0.95,
+        "tracking": -0.02
+      },
+      "display": {
+        "size": 121,
+        "weight": 900,
+        "lineHeight": 1.0,
+        "tracking": -0.015
+      },
+      "title": {
+        "size": 91,
+        "weight": 800,
+        "lineHeight": 1.08,
+        "tracking": -0.01
+      },
+      "h2": {
+        "size": 69,
+        "weight": 800,
+        "lineHeight": 1.15,
+        "tracking": 0
+      },
+      "body": {
+        "size": 47,
+        "weight": 400,
+        "lineHeight": 1.5,
+        "tracking": 0
+      },
+      "caption": {
+        "size": 37,
+        "weight": 400,
+        "lineHeight": 1.45,
+        "tracking": 0
+      },
+      "label": {
+        "size": 27,
+        "weight": 500,
+        "lineHeight": 1.2,
+        "tracking": 0.1
+      },
+      "micro": {
+        "size": 23,
+        "weight": 500,
+        "lineHeight": 1.2,
+        "tracking": 0.06
+      }
+    },
+    "rtl": "direction: rtl + text-align: right جوه البلوك · البلوك متمركز أفقيًا",
+    "forbidden": [
+      "أكتر من عائلتين بصريتين",
+      "stroke على النص",
+      "justify",
+      "خطوط جديدة غير المرفقة في assets/fonts"
+    ]
+  },
+  "signature": {
+    "note": "SA+ = استوديو داكن + برتقالي واحد + كروت إثبات كريمي + كولآوت + سكة فصول + ماسكوت. مش نسخة من أي ستايل قديم: الخلفية سلايت مزرق، الكارت كريمي مش أبيض ناصع، والكولآوت جزء أساسي مش استثناء.",
+    "background": {
+      "base": "gradient #2A3140 → #1C2230 → #141821",
+      "constellation": {
+        "lines": 7,
+        "nodes": 18,
+        "opacity": 0.055,
+        "stroke": 1,
+        "driftPxPerSec": 0.6,
+        "hotNode": "#F07A2A"
+      },
+      "vignette": "radial 120% 90% at 50% 45% — opacity 0.38",
+      "grain": {
+        "opacity": 0.045,
+        "blend": "overlay"
+      }
+    },
+    "brandTag": {
+      "status": "removed",
+      "note": "🚫 محذوف نهائيًا — AGENTS.md قاعدة 13: ممنوع ظهور «SA+» أو «ستايل» أو أي ووترمارك براندنج على الشاشة في أي فريم (أول/آخر/وسط). المكوّن BrandTag وخاصية brand اتشالوا من kit.tsx، فأي استخدام قديم بيفشل في الـ build."
+    },
+    "chapterRail": {
+      "position": "top-center",
+      "y": 236,
+      "segments": {
+        "min": 3,
+        "max": 5
+      },
+      "bar": {
+        "width": 26,
+        "height": 4,
+        "activeWidth": 54,
+        "radius": 999,
+        "gap": 10
+      },
+      "states": {
+        "done": "#F07A2A",
+        "current": "#F07A2A",
+        "todo": "rgba(244,242,237,0.18)"
+      },
+      "note": "سكة أفقية بسيطة زي S2 — مش مربعات ZZZZVVVV."
+    },
+    "topPill": {
+      "y": 230,
+      "height": 62,
+      "radius": 999,
+      "background": "#F7F6F0",
+      "text": "#1B1E25",
+      "fontSize": 30,
+      "weight": 600,
+      "shadow": "0 10px 26px -10px rgba(4,6,10,0.55)",
+      "maxWords": 4
+    },
+    "keywordTitle": {
+      "color": "#F4F2ED",
+      "accent": "#F07A2A",
+      "maxWordsPerLine": 6,
+      "lineHeight": 1.1,
+      "baselineDistanceEm": 1.52,
+      "underlineOffsetEm": 0.2,
+      "note": "ERR-030/044: مسافة خط الأساس = 1.52×حجم السطر التاني (lineHeight 1.1 + marginTop 0.42×حجم السطر) عشان ذيول Cairo متتراكبش. والأندرلاين ينزل 0.20×حجم الخط تحت الصندوق عشان يعدّي ذيول الحروف من غير ما يبعد.",
+      "underline": {
+        "height": 4,
+        "radius": 999,
+        "offsetY": 10,
+        "drawFrames": 14,
+        "color": "#F07A2A"
+      },
+      "note": "كلمة واحدة برتقالية + أندرلاين مرسوم. لو العنوان سطرين: السطر التاني أصغر 0.72×."
+    },
+    "proofCard": {
+      "width": 908,
+      "radius": 26,
+      "background": "#F7F6F0",
+      "border": "1px solid rgba(240,122,42,0.55)",
+      "shadow": "0 22px 50px -18px rgba(4,6,10,0.55)",
+      "tilt": {
+        "min": -1.5,
+        "max": 1.5
+      },
+      "kenBurns": {
+        "from": 1.0,
+        "to": 1.03,
+        "maxPan": 24
+      },
+      "minInnerTextPx": 32,
+      "note": "كارت الإثبات هو البطل. سكرين شوت/موك أب/كود. الحد البرتقالي رفيع — مش جدار ألوان."
+    },
+    "callout": {
+      "background": "#F7F6F0",
+      "border": "1.5px solid #F07A2A",
+      "radius": 16,
+      "pad": "18px 22px",
+      "labelChip": {
+        "background": "#F07A2A",
+        "color": "#171A21",
+        "fontSize": 22,
+        "weight": 700,
+        "padding": "4px 14px",
+        "radius": 8
+      },
+      "rotate": -1,
+      "pointer": {
+        "width": 2,
+        "color": "rgba(240,122,42,0.7)",
+        "length": 46
+      },
+      "maxWords": 12,
+      "note": "الكولآوت يوضّح جزء من الكارت. ممنوع يغطي أكتر من 40% من الكارت."
+    },
+    "compareSplit": {
+      "gap": 20,
+      "panel": {
+        "width": 420,
+        "height": 560,
+        "radius": 20,
+        "background": "rgba(244,242,237,0.05)",
+        "border": "1px solid rgba(244,242,237,0.12)"
+      },
+      "active": {
+        "border": "2px solid #F07A2A",
+        "background": "rgba(240,122,42,0.08)",
+        "label": "solid #F07A2A"
+      },
+      "label": {
+        "height": 48,
+        "radius": 999,
+        "fontSize": 26,
+        "weight": 700
+      },
+      "note": "مقارنة اتنين — البانل النشط بس عليه إطار برتقالي. التاني يفضل محايد."
+    },
+    "iconTile": {
+      "size": 76,
+      "radius": 18,
+      "variants": {
+        "solid": {
+          "bg": "#F07A2A",
+          "fg": "#171A21"
+        },
+        "ghost": {
+          "bg": "rgba(244,242,237,0.06)",
+          "fg": "#F4F2ED",
+          "border": "1px solid rgba(244,242,237,0.12)"
+        }
+      },
+      "iconSize": 34
+    },
+    "numberChip": {
+      "size": 96,
+      "fontSize": 64,
+      "weight": 900,
+      "color": "#F07A2A",
+      "style": "outline 2px #F07A2A · radius 20 · tabular-nums"
+    },
+    "mascotOrb": {
+      "description": "كرة كريمية + حلقة برتقالية + قاعدة برتقالية (ماسكوت SA+).",
+      "size": 360,
+      "colors": {
+        "body": "#F1EFE7",
+        "ring": "#F07A2A",
+        "base": "#F07A2A",
+        "shadow": "rgba(0,0,0,0.45)"
+      },
+      "float": {
+        "amplitude": 8,
+        "period": 120
+      },
+      "note": "يستخدم في الـ Hook والخاتمة. مش في كل مشهد."
+    },
+    "studioDesk": {
+      "description": "مشهد المكتب: شباك/رفوف + كتب + لمبة دافية + مونيتور + نبات + ستيك فيجر بكاب برتقالي.",
+      "frame": {
+        "radius": 26,
+        "border": "1px solid rgba(244,242,237,0.10)",
+        "background": "#171C27"
+      },
+      "lampGlow": "radial-gradient(circle, rgba(255,164,94,0.28), transparent 65%)",
+      "note": "يستخدم كـ establishing shot في أول 3–5 ثواني. ممنوع يبقى خلفية لكل الفيديو."
+    },
+    "progressLine": {
+      "position": "bottom",
+      "y": 1848,
+      "height": 2,
+      "color": "rgba(244,242,237,0.14)",
+      "fill": "#F07A2A",
+      "wordmark": {
+        "status": "removed",
+        "note": "🚫 ممنوع أي نص تحت شريط التقدم — الشريط بار فقط (AGENTS.md قاعدة 13)."
+      }
+    },
+    "captionPill": {
+      "y": 1476,
+      "maxWidth": 900,
+      "minHeight": 84,
+      "radius": 999,
+      "background": "rgba(20,24,33,0.88)",
+      "border": "1px solid rgba(244,242,237,0.14)",
+      "text": "#F4F2ED",
+      "fontSize": 40,
+      "weight": 600,
+      "chip": {
+        "background": "#F07A2A",
+        "color": "#171A21",
+        "padding": "4px 18px",
+        "radius": 999
+      },
+      "maxWords": 6,
+      "note": "اختياري — للفيديو الصامت. في الشورتس مفضّل تشغيله."
+    },
+    "ghostChapter": {
+      "textColor": "#F4F2ED",
+      "ghostOffset": 6,
+      "ghostBlur": 10,
+      "ghostOpacity": 0.28,
+      "accentPrefix": "رابعًا:",
+      "note": "كارت فصل 24–36f: العنوان + صدى ضبابي وراه + خط برتقالي رفيع."
+    },
+    "outro": {
+      "logo": {
+        "file": "logo.png",
+        "size": 380,
+        "top": 400,
+        "ring": "3px #F7F6F0 + hairline #F07A2A",
+        "glow": "radial rgba(240,122,42,0.30)",
+        "delayFrames": 4,
+        "kenBurns": "1.00 → 1.035 في 150f"
+      },
+      "headline": "Stickory Lab",
+      "sub": "علشان ميفوتكش كل جديد",
+      "cta": [
+        "تابع Stickory Lab"
+      ],
+      "note": "الخاتمة الافتراضية: ChannelLogo (public/logo.png) + اسم القناة + سطر واحد + CTA واحد. اللوجو هو الاستثناء الوحيد لألوان البراند وبيظهر مع جملة متابعة القناة. ممنوع «SA+» أو «ستايل» أو أي ووترمارك (قاعدة 13)."
+    }
+  },
+  "sceneTypes": {
+    "hook": {
+      "durationFrames": [
+        24,
+        60
+      ],
+      "maxElements": 3,
+      "requires": [
+        "keywordTitle",
+        "background"
+      ]
+    },
+    "studio": {
+      "durationFrames": [
+        90,
+        180
+      ],
+      "maxElements": 4,
+      "requires": [
+        "studioDesk",
+        "keywordTitle"
+      ]
+    },
+    "proof": {
+      "durationFrames": [
+        90,
+        240
+      ],
+      "maxElements": 5,
+      "requires": [
+        "proofCard",
+        "callout"
+      ]
+    },
+    "compare": {
+      "durationFrames": [
+        90,
+        180
+      ],
+      "maxElements": 4,
+      "requires": [
+        "compareSplit"
+      ]
+    },
+    "steps": {
+      "durationFrames": [
+        60,
+        120
+      ],
+      "maxElements": 4,
+      "requires": [
+        "chapterRail",
+        "iconTile"
+      ]
+    },
+    "chapter": {
+      "durationFrames": [
+        24,
+        36
+      ],
+      "maxElements": 2,
+      "requires": [
+        "ghostChapter"
+      ]
+    },
+    "outro": {
+      "durationFrames": [
+        60,
+        90
+      ],
+      "maxElements": 3,
+      "requires": [
+        "channelLogo",
+        "outro"
+      ]
+    }
+  },
+  "transitions": {
+    "hardCutAllowed": false,
+    "default": {
+      "type": "crossfade",
+      "frames": 8,
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "map": [
+      {
+        "from": "any",
+        "to": "any",
+        "type": "crossfade",
+        "frames": 8
+      },
+      {
+        "from": "proof",
+        "to": "proof",
+        "type": "morph",
+        "frames": 8,
+        "scaleFrom": 0.99,
+        "scaleTo": 1.01
+      },
+      {
+        "from": "any",
+        "to": "outro",
+        "type": "morph",
+        "frames": 10
+      }
+    ],
+    "note": "المراجع بتقطع جاف — SA+ بيحوّل كل قطع لـ crossfade/morph 6–10f. ده الفرق الأساسي بين المرجع والستايل."
+  },
+  "motion": {
+    "inheritFrom": "style.tokens.json#/motion",
+    "note": "المراجع هادية: كروت ثابتة + دخول ناعم + زووم بطيء على السكرين. مفيش حركة كتير.",
+    "values": {
+      "enter": {
+        "frames": 20,
+        "y": 28,
+        "blurFrom": 6,
+        "scaleFrom": 0.97,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+      },
+      "exit": {
+        "frames": 10,
+        "y": 14,
+        "blurTo": 4,
+        "easing": "cubic-bezier(0.7, 0, 0.84, 0)"
+      },
+      "stagger": 4,
+      "cardRise": {
+        "frames": 16,
+        "scaleFrom": 0.96,
+        "y": 24
+      },
+      "calloutPop": {
+        "frames": 10,
+        "scaleFrom": 0.94,
+        "rotateFrom": -2
+      },
+      "underlineDraw": {
+        "frames": 14,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+      },
+      "proofPush": {
+        "from": 1.0,
+        "to": 1.03
+      },
+      "constellationDrift": {
+        "pxPerSec": 0.6
+      },
+      "mascotFloat": {
+        "amplitude": 8,
+        "period": 120
+      },
+      "iconPop": {
+        "frames": 8,
+        "scaleFrom": 0.86
+      },
+      "pillDrop": {
+        "frames": 10,
+        "y": 16
+      },
+      "chapterEcho": {
+        "frames": 24,
+        "offsetFrom": 10,
+        "blurFrom": 14
+      },
+      "numberCount": {
+        "frames": 20
+      },
+      "crossfade": {
+        "frames": 8,
+        "scaleFrom": 0.99,
+        "scaleTo": 1.01
+      },
+      "progress": "linear على طول الفيديو"
+    },
+    "forbidden": [
+      "spin",
+      "glitch",
+      "whip pan",
+      "bounce قوي",
+      "snap zoom",
+      "hard cut",
+      "motion blur دائم"
+    ],
+    "staticHoldMax": 1.5
+  },
+  "audio": {
+    "inheritFrom": "style.tokens.json#/audio",
+    "music": {
+      "genre": "ambient tech دافي · piano/pad خفيف · kick ناعم",
+      "bpm": [
+        80,
+        100
+      ],
+      "lufs": -24,
+      "duckDb": -6,
+      "preRollFrames": 2
+    },
+    "sfxMap": {
+      "sceneChange": "whoosh",
+      "accentReveal": "sub-hit",
+      "textReveal": "soft-tick",
+      "icon": "pop",
+      "proofCard": "whoosh-short + click",
+      "chapter": "sub-hit + riser قصير",
+      "callout": "tick"
+    },
+    "sfxLufs": -18,
+    "master": {
+      "lufs": -14,
+      "truePeakDb": -1.0
+    },
+    "voice": {
+      "lufs": -14,
+      "note": "ممنوع قص الصوت — سكوت-ريموف مرفوض"
+    }
+  },
+  "layout": {
+    "titleZone": {
+      "top": 330,
+      "bottom": 520
+    },
+    "contentZone": {
+      "top": 540,
+      "bottom": 1400
+    },
+    "captionZone": {
+      "top": 1440,
+      "bottom": 1560
+    },
+    "railY": 236,
+    "pillY": 230,
+    "progressY": 1848,
+    "contentMax": 908,
+    "note": "المحتوى بين 540 و1400 — عشان العنوان فوق والكبشن تحت من غير تصادم."
+  },
+  "rules": {
+    "maxAccentsPerVideo": 1,
+    "maxAccentCoverage": 0.1,
+    "minNegativeSpace": 0.55,
+    "maxWordsPerLine": 6,
+    "maxElementsOnScreen": 5,
+    "maxIdeasPerScreen": 1,
+    "minReadingTimePerWord": 0.35,
+    "hookDuration": 0.8,
+    "maxStaticHold": 1.5,
+    "accentLock": "SA+ orange #F07A2A فقط — حتى في الأندرلاين والسكة والكولآوت",
+    "rtlMandatory": true,
+    "noNewFonts": true,
+    "noHardCuts": true,
+    "shortsOnly": true,
+    "cardNeverPureWhite": "الكارت #F7F6F0 — ممنوع #FFFFFF",
+    "oneCalloutPerProof": true,
+    "noTikTokWatermark": true,
+    "noBrandWatermark": "🚫 ممنوع «SA+» أو «ستايل» أو BrandTag أو أي ووترمارك براندنج على الشاشة في أي فريم — AGENTS.md قاعدة 13. الشاشة للفيديو بس. الاستثناء الوحيد: لوجو قناة المستخدم public/logo.png في الخاتمة لو طلبه.",
+    "grepGate": "قبل التسليم: grep -rn \"SA+\\|ستايل\\|BrandTag\" src/ → صفر نتيجة (غير التعليقات التوثيقية)."
+  },
+  "useWhen": [
+    "شورتس شرح AI/تقنية 20–90s",
+    "مراجعة أداة أو مهارة (Skills/Tools)",
+    "مقارنة نسختين أو خطتين",
+    "خطوات ومراحل بمادة مرئية (سكرين شوت/كود/UI)",
+    "قصة/ماسكوت قصيرة عن تجربة استخدام"
+  ],
+  "avoidWhen": [
+    "فيديو 16:9 أو لونج فورم",
+    "إعلان منتج 10s بدون مادة مرئية",
+    "محتوى وجوه/توكينج هيد بكثافة",
+    "موضوع محتاج أكتر من أكسنت واحد"
+  ]
+}

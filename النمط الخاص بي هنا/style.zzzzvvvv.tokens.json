@@ -1,0 +1,199 @@
+{
+  "name": "ZZZZVVVV",
+  "code": "zzzzvvvv-kinetic-proof",
+  "version": "1.0.0",
+  "extends": "MONTAGE AI SIGNATURE v1.0",
+  "locale": "ar-first",
+  "derivedFrom": {
+    "analysis": "analysis/11-zzzzvvvv-analysis.md",
+    "recipe": "recipes/10-zzzzvvvv-kinetic-proof.md",
+    "references": "references/zzzzvvvv/",
+    "source": {
+      "id": "B",
+      "file": "v1c025g50000dbt23vnog65lrb4qj34g.mp4",
+      "account": "gojo_ai2",
+      "duration": 60.97,
+      "style": "screencast-proof",
+      "note": "TikTok explainer 'Anthropic Agent Skills'. Acts: 0–20s · 20–34.8s · 34.9–56.9s. Black TikTok outro from 56.97s (EXCLUDED from palette)."
+    }
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "aspect": "9:16",
+    "fps": 30,
+    "safeArea": { "top": 220, "bottom": 320, "sides": 96 },
+    "grid": { "columns": 12, "gutter": 24, "margin": 96 },
+    "baseline": 8
+  },
+  "colors": {
+    "inheritFrom": "style.tokens.json#/colors",
+    "accent": "ember",
+    "accentLocked": true,
+    "note": "الأكسنت خلال الفيديو كله = ember #E8641F فقط. لا لون أخضر/ليموني من المرجع — المرجع يُعادل تركيبه composition فقط، لونه يُستبدل بـ ember.",
+
+    "modes": {
+      "light": {
+        "bg": "#F7F4EC",
+        "bgAlt": "#F2EDE4",
+        "surface": "#FFFFFF",
+        "text": "#12100E",
+        "textMuted": "#9A948A",
+        "border": "rgba(18,16,14,0.10)",
+        "accent": "#E8641F",
+        "accentSoft": "#F2A46B",
+        "glow": "none"
+      },
+      "ink": {
+        "bg": "#161A19",
+        "bgAlt": "#12100E",
+        "surface": "rgba(255,255,255,0.06)",
+        "text": "#F5F3EE",
+        "textMuted": "rgba(245,243,238,0.55)",
+        "border": "rgba(255,255,255,0.12)",
+        "accent": "#E8641F",
+        "accentSoft": "#F2A46B",
+        "glow": "0 0 60px rgba(232,100,31,0.45)"
+      }
+    },
+    "rejectedFromSources": [
+      { "source": "B", "colors": ["#aedfa3", "#469965", "#8CD147"], "reason": "reference lime/green accent replaced by single signature accent ember" },
+      { "source": "B", "colors": ["#ae5e3f", "#298E40"], "reason": "secondary highlight replaced by ember" },
+      { "source": "B", "colors": ["#000000"], "reason": "black TikTok outro (t>56.9s) excluded — not part of style" }
+    ]
+  },
+  "typography": {
+    "inheritFrom": "style.tokens.json#/typography",
+    "families": ["IBM Plex Sans Arabic", "Inter Tight"],
+    "roles": {
+      "hero": { "token": "displayXL", "arabic": true },
+      "sceneTitle": { "token": "displayM", "maxWords": 6 },
+      "caption": { "token": "title", "arabicSize": 64 },
+      "chapterNumber": { "token": "displayXL", "tabularNums": true },
+      "label": { "token": "label" },
+      "chip": { "token": "title" },
+      "pill": { "token": "body" }
+    },
+    "forbidden": ["stroke on text", "more than 2 families", "justify", "new font files"],
+    "rtl": "direction: rtl + text-align: right على البلوك، البلوك متمركز في الكادر"
+  },
+  "signature": {
+    "note": "ISOZ Lang: комозиيشن reference B (كرت أبيض عائم على خلفية فاتحة، كبشن سفلي على شكل بادج، سكة خطوات، لقطات إثبات/سكرين شوت) يُعاد رسمه بألوان التوقيع (ember) وبدون خطوط/ألوان جديدة.",
+
+    "bottomPillCaption": {
+      "position": "bottom-safe-zone",
+      "y": 1500,
+      "maxWidth": 880,
+      "height": 96,
+      "radius": 999,
+      "background": "rgba(255,255,255,0.92)",
+      "shadow": "0 18px 40px -12px rgba(18,16,14,0.18)",
+      "text": { "token": "title", "color": "ink", "maxWords": 6 },
+      "chip": { "background": "#E8641F", "color": "#FFFFFF", "padding": "8px 24px", "radius": 999, "maxShareOfSentence": 0.35, "delay": 4 },
+      "dark": { "background": "rgba(255,255,255,0.08)", "border": "rgba(255,255,255,0.14)" }
+    },
+    "stepRail": {
+      "count": { "min": 3, "max": 5 },
+      "box": { "size": 28, "radius": 8, "gap": 12 },
+      "anchor": "top-center",
+      "states": { "done": "ember filled + checkmark", "current": "ember outline 2px", "todo": "hairline outline" },
+      "note": "مقتبس من سكة الخطوات الخضراء في المرجع B — يُعاد تلوينها بـ ember."
+    },
+    "proofCard": {
+      "width": 900,
+      "radius": 24,
+      "shadow": "0 18px 40px -12px rgba(18,16,14,0.18)",
+      "tilt": { "min": -2, "max": 2 },
+      "perspective": 1200,
+      "kenBurns": { "from": 1.0, "to": 1.04, "maxPan": 40 },
+      "minInnerTextPx": 34,
+      "ghostUI": { "count": 3, "opacity": 0.06, "blur": 10 },
+      "note": "سكرين شوت/موك أب/لقطة GitHub من المرجع B — زووم على الجزء المهم، ممنوع عرض سكرين كامل صغير."
+    },
+    "chapterWord": {
+      "reuseFrom": "ASDASD S7b",
+      "background": "graphite",
+      "duration": "مدة الصوت + lead/tail — تُحسب SCENE عادية، مش كارت فصل > 36f",
+      "elements": [ "الخطوة NN · ember · 26/500", "الكلمة المفتاحية · displayXL · ink · ظل إزاحي 8px", "خط أكسنت ember يمين→يسار على طول المشهد" ]
+    },
+    "logoBadge": {
+      "channel": "Stickory Lab",
+      "logoFile": "public/logo-circle.png",
+      "scenes": [ 9, 10 ],
+      "note": "اسم القناة + اللوجو يظهران في المشهد 9 والمشهد 10 فقط (خاتمة)."
+    },
+    "ctaOrder": [
+      "لو عايز الطريقة اشترك في القناة",
+      "اللوجو (Stickory Lab)",
+      "علق ب Ai"
+    ]
+  },
+  "sceneTypes": {
+    "hook": { "durationFrames": [24, 60], "maxElements": 3, "requires": ["bottomPillCaption"] },
+    "proof": { "durationFrames": [90, 240], "maxElements": 5, "requires": ["proofCard", "bottomPillCaption"] },
+    "step": { "durationFrames": [60, 120], "maxElements": 4, "requires": ["stepRail", "bottomPillCaption"] },
+    "outro": { "durationFrames": [60, 90], "maxElements": 4, "requires": ["logoBadge", "ctaOrder"] }
+  },
+  "transitions": {
+    "hardCutAllowed": false,
+    "default": { "type": "morph", "frames": 8 },
+    "map": [
+      { "from": "any", "to": "any", "type": "crossfade", "frames": 8, "easing": "cubic-bezier(0.16, 1, 0.3, 1)" },
+      { "from": "any", "to": "outro", "type": "morph", "frames": 8 }
+    ],
+    "note": "ممنوع hard cut. يُستخدم crossfade/morph 6–10f فقط (قاعدة الدستور #10). المرجع B كان يقطع بشكل جاف — يتم استبداله بـ crossfade ناعم."
+  },
+  "motion": {
+    "inheritFrom": "style.tokens.json#/motion",
+    "note": "المرجع B: بطاقات ساكنة معظم الوقت مع مداخل سريعة (median diff 0.42)، وليس انزلاق مستمر مثل ASDASD. ZZZZVVVV يأخذ نفس الإيقاع: بطاقات ثابتة + دخول ease-out + Drift خفيف prevents elements from being 100% static.",
+    "extensions": {
+      "cardPop": { "frames": 10, "scaleFrom": 0.92, "easing": "cubic-bezier(0.16, 1, 0.3, 1)" },
+      "pillReveal": { "frames": 8, "easing": "cubic-bezier(0.16, 1, 0.3, 1)" },
+      "stepCheck": { "frames": 6, "scaleFrom": 0.8, "easing": "cubic-bezier(0.16, 1, 0.3, 1)" }
+    },
+    "forbidden": ["spin", "glitch", "whip pan", "strong bounce", "snap zoom", "hard cut", "persistent motion blur"],
+    "staticHoldMax": 1.5
+  },
+  "audio": {
+    "inheritFrom": "style.tokens.json#/audio",
+    "music": {
+      "genre": "warm lo-fi / cinematic ambient",
+      "bpm": [90, 110],
+      "lufs": -24,
+      "duckDb": -6,
+      "preRollFrames": 2
+    },
+    "sfxMap": {
+      "sceneChange": "whoosh",
+      "accentReveal": "sub-hit",
+      "textReveal": "soft-tick",
+      "icon": "pop",
+      "proofCard": "whoosh-short + click",
+      "stepCheck": "pop"
+    },
+    "sfxLufs": -18,
+    "master": { "lufs": -14, "truePeakDb": -1.0 },
+    "rejectedFromSources": [
+      { "source": "B", "lufs": -13.9, "truePeak": 0.0, "reason": "True Peak 0.0 dBFS = clipping — مرفوض. الماستر للتوقيع: -14 LUFS / -1.0 dBTP" }
+    ]
+  },
+  "rules": {
+    "maxAccentsPerVideo": 1,
+    "maxAccentCoverage": 0.1,
+    "minNegativeSpace": 0.55,
+    "maxWordsPerLine": 6,
+    "maxElementsOnScreen": 5,
+    "maxFontFamilies": 2,
+    "maxIdeasPerScreen": 1,
+    "minReadingTimePerWord": 0.35,
+    "hookDuration": 0.8,
+    "maxStaticHold": 1.5,
+    "accentLock": "ember فقط — حتى في StepRail و BottomPillChip و ChapterWord",
+    "rtlMandatory": true,
+    "noNewFonts": true,
+    "noNewColors": true,
+    "noHardCuts": true
+  },
+  "useWhen": ["proof-based explainer", "tool-review", "screenshot walkthrough", "AI/SaaS demo", "short-form 20–60s"],
+  "avoidWhen": ["product-ad-10s", "outro-only", "longform-16x9", "face-cam heavy"]
+}

@@ -1,0 +1,340 @@
+[
+ {
+  "file": "160da22cb7c62cead9d374e6328f6fcc_720w.mp4",
+  "duration_s": 9.92,
+  "resolution": "180x320",
+  "samples": 20,
+  "palette": [
+   {
+    "hex": "#010001",
+    "share": 0.471
+   },
+   {
+    "hex": "#0E130D",
+    "share": 0.162
+   },
+   {
+    "hex": "#050306",
+    "share": 0.134
+   },
+   {
+    "hex": "#040A03",
+    "share": 0.108
+   },
+   {
+    "hex": "#20341A",
+    "share": 0.098
+   },
+   {
+    "hex": "#559334",
+    "share": 0.027
+   }
+  ],
+  "border_hex": "#000001",
+  "brightness_mean": 11.2,
+  "contrast_mean": 18.6,
+  "saturation_mean": 9.1,
+  "motion_energy": 4.19,
+  "motion_peak": 12.08,
+  "bpm_estimate": 184.6
+ },
+ {
+  "file": "2564d8475dbabc6e499c04b9b6c44bbb_720w.mp4",
+  "duration_s": 16.0,
+  "resolution": "180x320",
+  "samples": 20,
+  "palette": [
+   {
+    "hex": "#E0E6FA",
+    "share": 0.498
+   },
+   {
+    "hex": "#040614",
+    "share": 0.232
+   },
+   {
+    "hex": "#44527A",
+    "share": 0.098
+   },
+   {
+    "hex": "#BEC2C1",
+    "share": 0.064
+   },
+   {
+    "hex": "#F5F7FC",
+    "share": 0.06
+   },
+   {
+    "hex": "#1D2234",
+    "share": 0.047
+   }
+  ],
+  "border_hex": "#DEE2F6",
+  "brightness_mean": 157.3,
+  "contrast_mean": 35.4,
+  "saturation_mean": 26.1,
+  "motion_energy": 50.01,
+  "motion_peak": 214.3,
+  "bpm_estimate": 184.6
+ },
+ {
+  "file": "Create_YouTube_outro_animation_d06f2baa.mp4",
+  "duration_s": 10.03,
+  "resolution": "180x320",
+  "samples": 20,
+  "palette": [
+   {
+    "hex": "#071119",
+    "share": 0.5
+   },
+   {
+    "hex": "#0C1B26",
+    "share": 0.311
+   },
+   {
+    "hex": "#30474E",
+    "share": 0.078
+   },
+   {
+    "hex": "#59A1AB",
+    "share": 0.058
+   },
+   {
+    "hex": "#E9EDE9",
+    "share": 0.04
+   },
+   {
+    "hex": "#010304",
+    "share": 0.012
+   }
+  ],
+  "border_hex": "#050F13",
+  "brightness_mean": 40.0,
+  "contrast_mean": 50.4,
+  "saturation_mean": 27.5,
+  "motion_energy": 17.98,
+  "motion_peak": 27.72,
+  "bpm_estimate": 184.6
+ },
+ {
+  "file": "bb74ad1f16c0012505f4fda16c0f404e_720w.mp4",
+  "duration_s": 20.08,
+  "resolution": "180x320",
+  "samples": 20,
+  "palette": [
+   {
+    "hex": "#FDFDFD",
+    "share": 0.672
+   },
+   {
+    "hex": "#F0F0FB",
+    "share": 0.169
+   },
+   {
+    "hex": "#E5E2E3",
+    "share": 0.064
+   },
+   {
+    "hex": "#AAA1A7",
+    "share": 0.055
+   },
+   {
+    "hex": "#454545",
+    "share": 0.034
+   },
+   {
+    "hex": "#FBFBFF",
+    "share": 0.005
+   }
+  ],
+  "border_hex": "#FDFDFD",
+  "brightness_mean": 237.8,
+  "contrast_mean": 32.1,
+  "saturation_mean": 4.3,
+  "motion_energy": 14.63,
+  "motion_peak": 33.23,
+  "bpm_estimate": 184.6
+ },
+ {
+  "file": "الفيديو ده كله اتعمل بـ Claude  من غير After Effects .. من غير تايم لاين .. من غير مصمم !! وصفت بالعربي أنا عاوز إيه بالظبط، وهو كتب كود الحركة وبنى المو.mp4",
+  "duration_s": 40.51,
+  "resolution": "180x320",
+  "samples": 20,
+  "palette": [
+   {
+    "hex": "#F3EEE5",
+    "share": 0.324
+   },
+   {
+    "hex": "#FCFAF3",
+    "share": 0.219
+   },
+   {
+    "hex": "#F7F4EC",
+    "share": 0.204
+   },
+   {
+    "hex": "#EAE4DA",
+    "share": 0.202
+   },
+   {
+    "hex": "#2A2D33",
+    "share": 0.037
+   },
+   {
+    "hex": "#B1927B",
+    "share": 0.013
+   }
+  ],
+  "border_hex": "#F2EDE4",
+  "brightness_mean": 230.1,
+  "contrast_mean": 27.8,
+  "saturation_mean": 13.3,
+  "motion_energy": 16.91,
+  "motion_peak": 63.9,
+  "bpm_estimate": 129.2
+ },
+ {
+  "file": "تعلم استايلات المونتاج المختلفة #edit 🎬✅.mp4",
+  "duration_s": 44.6,
+  "resolution": "180x320",
+  "samples": 20,
+  "palette": [
+   {
+    "hex": "#B4B4B3",
+    "share": 0.273
+   },
+   {
+    "hex": "#7F7F7E",
+    "share": 0.195
+   },
+   {
+    "hex": "#0A1110",
+    "share": 0.149
+   },
+   {
+    "hex": "#112521",
+    "share": 0.136
+   },
+   {
+    "hex": "#2F3A34",
+    "share": 0.131
+   },
+   {
+    "hex": "#4F5B55",
+    "share": 0.117
+   }
+  ],
+  "border_hex": "#595959",
+  "brightness_mean": 97.6,
+  "contrast_mean": 40.2,
+  "saturation_mean": 9.0,
+  "motion_energy": 45.78,
+  "motion_peak": 90.44,
+  "bpm_estimate": 184.6
+ },
+ {
+  "file": "07-Mutqin-Dark-Orange.mp4",
+  "duration_s": 47.0,
+  "resolution": "180x320",
+  "samples": 24,
+  "palette": [
+   {
+    "hex": "#111015",
+    "share": 0.44
+   },
+   {
+    "hex": "#0A0A10",
+    "share": 0.26
+   },
+   {
+    "hex": "#211814",
+    "share": 0.17
+   },
+   {
+    "hex": "#1C1D25",
+    "share": 0.08
+   },
+   {
+    "hex": "#EDAE78",
+    "share": 0.03
+   },
+   {
+    "hex": "#826451",
+    "share": 0.01
+   }
+  ],
+  "accents": [
+   {
+    "hex": "#FB7804",
+    "share": 0.75
+   },
+   {
+    "hex": "#D17D39",
+    "share": 0.13
+   },
+   {
+    "hex": "#9A4E17",
+    "share": 0.12
+   }
+  ],
+  "border_hex": "#080A0D",
+  "brightness_mean": 27.1,
+  "contrast_mean": 32.3,
+  "saturation_mean": 12.2,
+  "motion_energy": 10.45,
+  "motion_peak": 21.53,
+  "bpm_estimate": null,
+  "note": "Mutqin brand: dark warm background, #FB7804 accent, glass cards with orange borders, Arabic mascot."
+ },
+ {
+  "file": "08-Warm-Arabic-240P.mp4",
+  "duration_s": 40.5,
+  "resolution": "180x320",
+  "samples": 24,
+  "palette": [
+   {
+    "hex": "#F3EEE5",
+    "share": 0.32
+   },
+   {
+    "hex": "#FCFAF3",
+    "share": 0.22
+   },
+   {
+    "hex": "#F7F4EC",
+    "share": 0.2
+   },
+   {
+    "hex": "#EAE4DA",
+    "share": 0.2
+   },
+   {
+    "hex": "#2A2D33",
+    "share": 0.04
+   },
+   {
+    "hex": "#B1927B",
+    "share": 0.01
+   }
+  ],
+  "accents": [
+   {
+    "hex": "#EA7B28",
+    "share": 0.52
+   },
+   {
+    "hex": "#EFA66E",
+    "share": 0.39
+   }
+  ],
+  "border_hex": "#F2EDE4",
+  "brightness_mean": 230.1,
+  "contrast_mean": 27.8,
+  "saturation_mean": 13.3,
+  "motion_energy": 16.91,
+  "motion_peak": 63.9,
+  "bpm_estimate": 129.2,
+  "note": "Duplicate of reference #05 (frame correlation 0.9957, mean abs diff 0.86/255). Lower resolution, same style."
+ }
+]

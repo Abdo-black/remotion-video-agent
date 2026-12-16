@@ -1,0 +1,341 @@
+{
+  "name": "MONTAGE AI SIGNATURE",
+  "version": "1.0.0",
+  "code": "clean-kinetic-minimal",
+  "locale": "ar-first",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "aspect": "9:16",
+    "fps": 30,
+    "fpsAllowed": [
+      24,
+      30,
+      60
+    ],
+    "safeArea": {
+      "top": 220,
+      "bottom": 320,
+      "sides": 96
+    },
+    "grid": {
+      "columns": 12,
+      "gutter": 24,
+      "margin": 96
+    },
+    "baseline": 8
+  },
+  "colors": {
+    "neutral": {
+      "ink": "#12100E",
+      "inkSoft": "#2A2D33",
+      "graphite": "#161A19",
+      "black": "#000000",
+      "paper": "#F7F4EC",
+      "cream": "#F2EDE4",
+      "white": "#FFFFFF",
+      "mist": "#E6E2D9",
+      "muted": "#9A948A",
+      "onDark": "#F5F3EE"
+    },
+    "accent": {
+      "ember": "#E8641F",
+      "emberSoft": "#F2A46B",
+      "mutqin": "#FB7804",
+      "mutqinSoft": "#FFA24D",
+      "stickory": "#49D4D1",
+      "stickorySoft": "#8FE9E4",
+      "teal": "#0E6E5E",
+      "tealBright": "#2DD4BF",
+      "lime": "#5BD41E",
+      "blue": "#3473E2",
+      "lavender": "#C9C6F2",
+      "peach": "#F6C9A8",
+      "gold": "#E8A642"
+    },
+    "semantic": {
+      "light": {
+        "bg": "#F7F4EC",
+        "surface": "#FFFFFF",
+        "border": "rgba(18,16,14,0.10)",
+        "text": "#12100E",
+        "textMuted": "#9A948A",
+        "accent": "#E8641F",
+        "accentSoft": "#F2A46B",
+        "glow": "none"
+      },
+      "dark": {
+        "bg": "#161A19",
+        "surface": "rgba(255,255,255,0.06)",
+        "border": "rgba(255,255,255,0.14)",
+        "text": "#F5F3EE",
+        "textMuted": "rgba(245,243,238,0.55)",
+        "accent": "#E8641F",
+        "accentSoft": "#F2A46B",
+        "glow": "0 0 60px rgba(232,100,31,0.45)"
+      },
+      "darkWarm": {
+        "bg": "#0F1014",
+        "bgAlt": "#1C1819",
+        "surface": "#1C1B20",
+        "border": "rgba(251,120,4,0.55)",
+        "borderSoft": "rgba(255,255,255,0.10)",
+        "text": "#FEFDFD",
+        "textMuted": "rgba(254,253,253,0.55)",
+        "accent": "#FB7804",
+        "accentSoft": "#FFA24D",
+        "glow": "0 0 60px rgba(251,120,4,0.35)"
+      },
+      "darkBrand": {
+        "bg": "#0A1225",
+        "bgAlt": "#0F1E3A",
+        "surface": "#101B33",
+        "border": "rgba(73,212,209,0.55)",
+        "borderSoft": "rgba(255,255,255,0.10)",
+        "text": "#F2F7F9",
+        "textMuted": "rgba(242,247,249,0.55)",
+        "accent": "#49D4D1",
+        "accentSoft": "#8FE9E4",
+        "glow": "0 0 60px rgba(73,212,209,0.35)"
+      }
+    }
+  },
+  "typography": {
+    "families": {
+      "arabic": [
+        "IBM Plex Sans Arabic",
+        "Cairo",
+        "Tajawal",
+        "Noto Kufi Arabic"
+      ],
+      "latin": [
+        "Inter Tight",
+        "Inter",
+        "Manrope",
+        "Geist"
+      ],
+      "display": [
+        "Archivo Black",
+        "Anton",
+        "Bebas Neue"
+      ],
+      "mono": [
+        "JetBrains Mono",
+        "IBM Plex Mono"
+      ]
+    },
+    "arabicSizeScale": 1.08,
+    "scale": {
+      "displayXL": {
+        "size": 148,
+        "weight": 800,
+        "tracking": -0.04,
+        "lineHeight": 0.92
+      },
+      "displayL": {
+        "size": 112,
+        "weight": 800,
+        "tracking": -0.03,
+        "lineHeight": 0.95
+      },
+      "displayM": {
+        "size": 84,
+        "weight": 700,
+        "tracking": -0.02,
+        "lineHeight": 1.0
+      },
+      "title": {
+        "size": 64,
+        "weight": 700,
+        "tracking": -0.01,
+        "lineHeight": 1.15
+      },
+      "body": {
+        "size": 44,
+        "weight": 400,
+        "tracking": 0,
+        "lineHeight": 1.45
+      },
+      "caption": {
+        "size": 34,
+        "weight": 400,
+        "tracking": 0,
+        "lineHeight": 1.4
+      },
+      "label": {
+        "size": 26,
+        "weight": 500,
+        "tracking": 0.12,
+        "lineHeight": 1.2
+      },
+      "micro": {
+        "size": 22,
+        "weight": 500,
+        "tracking": 0.08,
+        "lineHeight": 1.2
+      }
+    }
+  },
+  "motion": {
+    "enter": {
+      "frames": 20,
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "y": 32,
+      "scaleFrom": 0.94,
+      "blurFrom": 8
+    },
+    "exit": {
+      "frames": 10,
+      "easing": "cubic-bezier(0.7, 0, 0.84, 0)",
+      "y": 16,
+      "blurTo": 4
+    },
+    "stagger": 4,
+    "micro": 8,
+    "spring": {
+      "damping": 200,
+      "stiffness": 100,
+      "mass": 1
+    },
+    "springPop": {
+      "damping": 12,
+      "stiffness": 120,
+      "mass": 0.8
+    },
+    "drift": {
+      "amplitude": 6,
+      "period": 150
+    },
+    "push": {
+      "from": 1.0,
+      "to": 1.04
+    },
+    "morph": {
+      "frames": 8,
+      "scaleFrom": 0.98,
+      "scaleTo": 1.02
+    },
+    "beat": {
+      "min": 0.6,
+      "max": 1.0,
+      "bpm": [
+        90,
+        110
+      ]
+    },
+    "sceneDuration": {
+      "min": 2,
+      "max": 5
+    },
+    "videoDuration": {
+      "min": 10,
+      "max": 45
+    }
+  },
+  "surfaces": {
+    "softCard": {
+      "radius": [
+        20,
+        28
+      ],
+      "shadow": "0 18px 40px -12px rgba(18,16,14,0.18)",
+      "border": "none"
+    },
+    "glassCard": {
+      "radius": 24,
+      "background": "rgba(255,255,255,0.06)",
+      "blur": 18,
+      "border": "1px solid rgba(255,255,255,0.14)"
+    },
+    "hairline": {
+      "width": 1,
+      "light": "rgba(18,16,14,0.10)",
+      "dark": "rgba(255,255,255,0.12)"
+    },
+    "glow": {
+      "blur": 60,
+      "opacity": [
+        0.35,
+        0.55
+      ]
+    },
+    "grain": {
+      "opacity": [
+        0.035,
+        0.06
+      ],
+      "blend": "overlay"
+    },
+    "halftone": {
+      "dot": [
+        6,
+        10
+      ],
+      "opacity": [
+        0.15,
+        0.35
+      ]
+    }
+  },
+  "audio": {
+    "voiceLufs": -14,
+    "musicLufs": -24,
+    "sfxLufs": -18,
+    "masterLufs": -14,
+    "truePeakDb": -1.0,
+    "musicDuckDb": -6,
+    "sfxMap": {
+      "button": "click",
+      "sceneChange": "whoosh",
+      "accentReveal": "sub-hit",
+      "icon": "pop",
+      "textReveal": "soft-tick"
+    }
+  },
+  "rules": {
+    "maxAccentsPerVideo": 1,
+    "maxAccentCoverage": 0.1,
+    "minNegativeSpace": 0.55,
+    "maxWordsPerLine": 6,
+    "maxElementsOnScreen": 5,
+    "maxFontFamilies": 2,
+    "maxIdeasPerScreen": 1,
+    "minReadingTimePerWord": 0.35,
+    "hookDuration": 0.8,
+    "maxStaticHold": 1.5
+  },
+  "palettes": {
+    "warm-arabic": {
+      "mode": "light",
+      "accent": "#E8641F"
+    },
+    "mutqin-dark-orange": {
+      "mode": "darkWarm",
+      "accent": "#FB7804"
+    },
+    "neon-dark-ui": {
+      "mode": "dark",
+      "accent": "#5BD41E"
+    },
+    "paper-editorial": {
+      "mode": "light",
+      "accent": "#C9C6F2"
+    },
+    "cinematic-teal": {
+      "mode": "dark",
+      "accent": "#2DD4BF"
+    },
+    "playful-outro": {
+      "mode": "dark",
+      "accent": "#2DD4BF"
+    },
+    "light-blue-quotes": {
+      "mode": "light",
+      "accent": "#3473E2"
+    },
+    "stickory-brand": {
+      "mode": "darkBrand",
+      "accent": "#49D4D1"
+    }
+  }
+}

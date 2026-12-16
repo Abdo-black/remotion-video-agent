@@ -1,0 +1,271 @@
+{
+  "name": "ZXZX",
+  "code": "zxzx-kinetic-proof-navy",
+  "version": "1.0.0",
+  "extends": "MONTAGE AI SIGNATURE v1.0",
+  "locale": "ar-first",
+  "copyOf": {
+    "style": "ZZZZVVVV",
+    "note": "ZXZX = ZZZZVVVV منسوخ بنسبة 100% في البنية (بطاقة بيضاء عائمة + كبشن سفلي + سكة خطوات + لقطات إثبات). اللي اتغيّر: البالِتة بقت بالِتة براند Stickory Lab (كحلي + أزرق غامق + أبيض دافي + أكسنت تيل) بدل paper + ember.",
+    "unchanged": [
+      "canvas",
+      "typography",
+      "signature.bottomPillCaption (الشكل، اتغيّر لونها بس)",
+      "signature.stepRail (الشكل، اتغيّر لونها بس)",
+      "signature.proofCard",
+      "signature.chapterWord",
+      "sceneTypes",
+      "transitions",
+      "motion (نفس القيم بالظبط)",
+      "audio",
+      "rules"
+    ]
+  },
+  "derivedFrom": {
+    "base": "style.zzzzvvvv.tokens.json",
+    "recipe": "ZXZX/recipe.md",
+    "references": "ZXZX/references/",
+    "brandSources": [
+      { "file": "مخرجات/فيديو-9-مشتركين.mp4", "role": "خلفية + لون الأكسنت + الكبشن بخط تيل" },
+      { "file": "مخرجات/فيديو-الشكر.mp4", "role": "بطاقة بيضاء عائمة على كحلي + عدّاد تيل" },
+      { "file": "assets/brand/logo-stickory-circle.png", "role": "تيل اللوجو + الأبيض الدافي" },
+      { "file": "assets/brand/banner-stickory-2048.png", "role": "الأزرق الغامق" }
+    ],
+    "measured": {
+      "bg": "#0C0C24",
+      "bgDeep": "#0C1824",
+      "bgMid": "#143246",
+      "card": "#FCFCF0",
+      "tealLogo": "#3CB4B4",
+      "tealLogoBright": "#46E6DC"
+    }
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "aspect": "9:16",
+    "fps": 30,
+    "safeArea": { "top": 220, "bottom": 320, "sides": 96 },
+    "grid": { "columns": 12, "gutter": 24, "margin": 96 },
+    "baseline": 8
+  },
+  "colors": {
+    "inheritFrom": "style.tokens.json#/colors",
+    "accent": "stickory",
+    "accentLocked": true,
+    "note": "الأكسنت = التيل بتاع اللوجو. أقرب توكن موجود في style.tokens.json هو stickory #49D4D1 (اللوجو الفعلي #46E6DC · #3CB4B4). ممنوع أي لون برّه البالِتة دي — البراند كله كحلي/أزرق غامق + أبيض دافي + تيل واحد.",
+
+    "brand": {
+      "navy": "#0C0C24",
+      "navyDeep": "#0C1824",
+      "blue": "#0C243C",
+      "blueMid": "#143246",
+      "whiteWarm": "#FCFCF0",
+      "teal": "#3CB4B4",
+      "tealBright": "#46E6DC"
+    },
+
+    "modes": {
+      "navy": {
+        "bg": "#0C0C24",
+        "bgDeep": "#0C1824",
+        "bgMid": "#143246",
+        "surface": "rgba(252,252,240,0.06)",
+        "text": "#FCFCF0",
+        "textMuted": "rgba(252,252,240,0.55)",
+        "border": "rgba(252,252,240,0.12)",
+        "accent": "#49D4D1",
+        "accentSoft": "#8FE9E4",
+        "onAccent": "#0C0C24",
+        "glow": "radial-gradient(60% 40% at 50% 38%, rgba(73,212,209,0.10), transparent 70%)",
+        "gradient": "160deg, #0C0C24 0%, #0C1824 46%, #143246 100%",
+        "hatch": "rgba(252,252,240,0.03)",
+        "shadow": "0 24px 60px -18px rgba(4,6,20,0.65)"
+      },
+      "card": {
+        "surface": "#FCFCF0",
+        "surfaceAlt": "rgba(12,12,36,0.05)",
+        "text": "#0C0C24",
+        "textMuted": "rgba(12,12,36,0.55)",
+        "border": "rgba(12,12,36,0.10)",
+        "accent": "#49D4D1",
+        "onAccent": "#0C0C24",
+        "shadow": "0 28px 70px -20px rgba(4,6,20,0.55)"
+      }
+    },
+
+    "accentAlternates": {
+      "note": "بدائل مسموحة (كلها توكنات موجودة في style.tokens.json) — تختار واحد وتقفله على الفيديو كله. الافتراضي = stickory.",
+      "stickory": { "hex": "#49D4D1", "token": "accent.stickory", "why": "تيل اللوجو — الأقرب لهوية البراند (افتراضي)" },
+      "blue": { "hex": "#3473E2", "token": "accent.blue", "why": "أزرق براند — لو المستخدم عايز الفيديو كله أزرق بدون تيل" }
+    },
+
+    "rejectedFromSources": [
+      { "color": "#5B2A9E", "source": "avatar في فيديو الشكر", "reason": "لون مستخدم جوه لقطة مرجع — مش هوية" },
+      { "color": "#E23B3B", "source": "قلوب اللايك", "reason": "لون محتوى مش براند" },
+      { "color": "#000000", "source": "أطراف الفيديو", "reason": "أسود خالص — الخلفية هي الكحلي #0C0C24" }
+    ]
+  },
+  "typography": {
+    "inheritFrom": "style.tokens.json#/typography",
+    "families": ["IBM Plex Sans Arabic", "Inter Tight"],
+    "roles": {
+      "hero": { "token": "displayXL", "arabic": true },
+      "sceneTitle": { "token": "displayM", "maxWords": 6 },
+      "caption": { "token": "title", "arabicSize": 64 },
+      "chapterNumber": { "token": "displayXL", "tabularNums": true },
+      "label": { "token": "label", "tracking": 0.12, "upper": true },
+      "chip": { "token": "title" },
+      "pill": { "token": "body" }
+    },
+    "forbidden": ["stroke on text", "more than 2 families", "justify", "new font files"],
+    "rtl": "direction: rtl + text-align: center على البلوك، البلوك متمركز في الكادر — زي فريمات البراند"
+  },
+  "signature": {
+    "note": "نفس توقيع ZZZZVVVV: بطاقة بيضاء عائمة على خلفية غامقة، كبشن سفلي بادج، سكة خطوات، لقطات إثبات. الفرق إن الخلفية بقت كحلي براند والبطاقة بقت #FCFCF0 والأكسنت تيل. البراند نفسه بيستخدم نفس التركيبة (بطاقة بيضاء على كحلي) — فالستايل ده أقرب للبراند من ZZZZVVVV الأصلي.",
+
+    "bottomPillCaption": {
+      "position": "bottom-safe-zone",
+      "y": 1500,
+      "maxWidth": 880,
+      "height": 96,
+      "radius": 999,
+      "background": "#FCFCF0",
+      "shadow": "0 24px 60px -18px rgba(4,6,20,0.65)",
+      "text": { "token": "title", "color": "#0C0C24", "maxWords": 6 },
+      "chip": { "background": "#49D4D1", "color": "#0C0C24", "padding": "8px 24px", "radius": 999, "maxShareOfSentence": 0.35, "delay": 4 },
+      "dark": { "background": "rgba(252,252,240,0.08)", "border": "rgba(252,252,240,0.14)", "note": "للتنويع مرة واحدة كأقصى — الافتراضي هو البادج الأبيض" }
+    },
+    "stepRail": {
+      "count": { "min": 3, "max": 5 },
+      "box": { "size": 28, "radius": 8, "gap": 12 },
+      "anchor": "top-center",
+      "states": { "done": "teal filled + checkmark navy", "current": "teal outline 2px + نبضة 4%", "todo": "rgba(252,252,240,0.12) outline" },
+      "note": "السكة في ZXZX تتقدّم من اليمين للشمال (row-reverse) زي العربي."
+    },
+    "proofCard": {
+      "width": 900,
+      "radius": 24,
+      "surface": "#FCFCF0",
+      "shadow": "0 28px 70px -20px rgba(4,6,20,0.55)",
+      "tilt": { "min": -2, "max": 2 },
+      "perspective": 1200,
+      "kenBurns": { "from": 1.0, "to": 1.04, "maxPan": 40 },
+      "minInnerTextPx": 34,
+      "ghostUI": { "count": 3, "opacity": 0.06, "blur": 10, "color": "rgba(252,252,240,0.5)" },
+      "note": "نفس قواعد ZZZZVVVV. الفرق: ظل البطاقة أغمق لأن الخلفية غامقة."
+    },
+    "chapterWord": {
+      "reuseFrom": "ASDASD S7b",
+      "background": "#0C1824",
+      "duration": "مدة الصوت + lead/tail — تُحسب SCENE عادية، مش كارت فصل > 36f",
+      "elements": [
+        "الخطوة NN · #49D4D1 · 26/500 · أرقام tabular",
+        "الكلمة المفتاحية · displayXL · #FCFCF0 · ظل إزاحي 8px بلون #0C243C",
+        "خط أكسنت تيل 4px يمين→يسار على طول المشهد"
+      ]
+    },
+    "brandTag": {
+      "note": "عنصر من فريمات البراند: نقطة تيل + STICKORY LAB بحروف متباعدة في أعلى الكادر.",
+      "y": 250,
+      "dot": { "size": 8, "color": "#49D4D1" },
+      "text": { "token": "label", "color": "rgba(252,252,240,0.55)", "tracking": 0.18, "upper": true },
+      "usage": "اختياري — مرة أو مرتين كأقصى في الفيديو (أول مشهد + الخاتمة). ممنوع في كل مشهد."
+    },
+    "logoBadge": {
+      "channel": "Stickory Lab",
+      "logoFile": "public/logo-circle.png",
+      "scenes": "الخاتمة فقط (ظهور جملة الاشتراك)",
+      "note": "اسم القناة + اللوجو يظهران في الخاتمة فقط."
+    },
+    "ctaOrder": [
+      "لو عايز الطريقة اشترك في القناة",
+      "اللوجو (Stickory Lab)",
+      "علق ب Ai"
+    ]
+  },
+  "sceneTypes": {
+    "hook": { "durationFrames": [24, 60], "maxElements": 3, "requires": ["bottomPillCaption"] },
+    "proof": { "durationFrames": [90, 240], "maxElements": 5, "requires": ["proofCard", "bottomPillCaption"] },
+    "step": { "durationFrames": [60, 120], "maxElements": 4, "requires": ["stepRail", "bottomPillCaption"] },
+    "outro": { "durationFrames": [60, 90], "maxElements": 4, "requires": ["logoBadge", "ctaOrder"] }
+  },
+  "transitions": {
+    "hardCutAllowed": false,
+    "default": { "type": "morph", "frames": 8 },
+    "map": [
+      { "from": "any", "to": "any", "type": "crossfade", "frames": 8, "easing": "cubic-bezier(0.16, 1, 0.3, 1)" },
+      { "from": "any", "to": "outro", "type": "morph", "frames": 8 }
+    ],
+    "note": "مفيش hard cut — 6–10f بس. البراند بيربط المشاهد بتلاشي ناعم."
+  },
+  "motion": {
+    "inheritFrom": "style.tokens.json#/motion",
+    "note": "نفس إيقاع ZZZZVVVV بالظبط: بطاقات شبه ساكنة + دخول سريع ease-out + drift خفيف. مفيش تغيير في أي قيمة.",
+    "extensions": {
+      "cardPop": { "frames": 10, "scaleFrom": 0.92, "easing": "cubic-bezier(0.16, 1, 0.3, 1)" },
+      "pillReveal": { "frames": 8, "easing": "cubic-bezier(0.16, 1, 0.3, 1)" },
+      "stepCheck": { "frames": 6, "scaleFrom": 0.8, "easing": "cubic-bezier(0.16, 1, 0.3, 1)" },
+      "accentLineWipe": { "frames": 12, "easing": "cubic-bezier(0.16, 1, 0.3, 1)", "note": "الخط التيل تحت الكلمة — من فريمات البراند" },
+      "motionPack": {
+        "note": "Pack كامل — تأثيرات من تحليل الفيديو المرجع (17.9s). الألوان بدون تغيير.",
+        "slideIn": { "frames": 12, "xFrom": 120, "easing": "cubic-bezier(0.16, 1, 0.3, 1)", "note": "انزلاق تدريجي من اليمين (transition ramp ~0.4s)" },
+        "wipeReveal": { "frames": 14, "easing": "cubic-bezier(0.16, 1, 0.3, 1)", "note": "مسح clip-path من 0% إلى 100%" },
+        "scalePop": { "frames": 8, "scaleFrom": 0.88, "easing": "cubic-bezier(0.16, 1, 0.3, 1)", "note": "pop خفيف بدون ارتداد قوي" },
+        "springPop": { "frames": 10, "scaleFrom": 0.85, "damping": 12, "stiffness": 120, "mass": 0.8, "note": "ارتداد خفيف — للوجو/الأيقونات فقط" },
+        "crossfade": { "frames": 8, "scaleFrom": 0.98, "scaleTo": 1.02, "easing": "cubic-bezier(0.7, 0, 0.84, 0)", "note": "تبديل سريع (cut-like)" },
+        "staggerFast": { "frames": 2, "note": "stagger مضغوط للقوائم (transition ramp)" }
+      }
+    },
+    "forbidden": ["spin", "glitch", "whip pan", "strong bounce", "snap zoom", "hard cut", "persistent motion blur"],
+    "staticHoldMax": 1.5
+  },
+  "audio": {
+    "inheritFrom": "style.tokens.json#/audio",
+    "music": {
+      "genre": "warm lo-fi / cinematic ambient",
+      "bpm": [90, 110],
+      "lufs": -24,
+      "duckDb": -6,
+      "preRollFrames": 2
+    },
+    "sfxMap": {
+      "sceneChange": "whoosh",
+      "accentReveal": "sub-hit",
+      "textReveal": "soft-tick",
+      "icon": "pop",
+      "proofCard": "whoosh-short + click",
+      "stepCheck": "pop"
+    },
+    "sfxLufs": -18,
+    "master": { "lufs": -14, "truePeakDb": -1.0 }
+  },
+  "rules": {
+    "maxAccentsPerVideo": 1,
+    "maxAccentCoverage": 0.1,
+    "minNegativeSpace": 0.55,
+    "maxWordsPerLine": 6,
+    "maxElementsOnScreen": 5,
+    "maxFontFamilies": 2,
+    "maxIdeasPerScreen": 1,
+    "minReadingTimePerWord": 0.35,
+    "hookDuration": 0.8,
+    "maxStaticHold": 1.5,
+    "accentLock": "تيل #49D4D1 فقط — حتى في StepRail و BottomPillChip و ChapterWord و BrandTag",
+    "rtlMandatory": true,
+    "noNewFonts": true,
+    "noNewColors": true,
+    "noHardCuts": true,
+    "noGradientOutsideBrand": true,
+    "whiteCardAlwaysOffWhite": true
+  },
+  "useWhen": [
+    "proof-based explainer",
+    "tool-review",
+    "screenshot walkthrough",
+    "AI/SaaS demo",
+    "short-form 20–60s",
+    "أي فيديو عايزه يبان بهوية Stickory Lab"
+  ],
+  "avoidWhen": ["product-ad-10s", "outro-only", "longform-16x9", "face-cam heavy"]
+}

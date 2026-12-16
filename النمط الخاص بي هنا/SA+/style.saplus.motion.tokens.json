@@ -1,0 +1,228 @@
+{
+  "name": "SA+ Motion FX Pack",
+  "code": "saplus-kinetic-boost",
+  "version": "1.0.0",
+  "extends": "saplus-dark-studio",
+  "canvas": "1080x1920",
+  "note": "امتداد حركة ومؤثرات فوق SA+. بيضيف 'ضربات إيقاع' (beat hits) و'فلاش كشف' و'SpeedLines' و'Shake' و'KineticText' فوق هوية SA+ الثابتة. مفيش لون جديد: كل حاجة من SA accent #F07A2A.",
+  "evidence": {
+    "method": "تحليل برمجي لملف الفيديو: 95 فريم بـ 2fps + ffmpeg scene-cut + RMS صوتي. لم يتم فحص محتوى الفريمات بصريًا من النموذج الحالي، فكل استنتاج بصري موسوم [VERIFY].",
+    "sourceVideo": "كلود كود بيستهلك كتير ... .mp4",
+    "sourceDurationSec": 47.44,
+    "sourceFps": 30,
+    "measured": {
+      "sceneCutTimestampsSec": [9.0, 16.1, 19.7, 30.4, 32.7, 40.7],
+      "motionPeakTimestampsSec": [8.0, 9.0, 11.5, 12.0, 12.5, 13.0, 16.0, 17.5, 19.5, 21.5, 27.0, 28.0, 30.5, 32.5, 40.5, 42.0],
+      "brightFlashTimestampsSec": [8.0, 8.5, 11.5, 12.5, 16.0, 16.5, 17.0, 19.5, 20.0, 20.5, 21.0, 27.0, 27.5, 30.5, 31.0, 31.5, 32.0, 40.5, 41.0, 41.5],
+      "brightnessBand": {
+        "darkSceneMedian": 42,
+        "flashSceneMedian": 90,
+        "maxObserved": 102
+      },
+      "audioPeakRmsDb": {
+        "note": "قمم RMS متكررة كل ~0.3-0.5s(tag) — إيقاع كلام/موسيقى. أعلى القيم المقيسة:",
+        "values": [-10.74, -11.25, -11.42, -11.90, -12.30, -12.71, -12.78, -12.90, -12.95]
+      }
+    }
+  },
+  "paletteLock": {
+    "accentOnly": "#F07A2A",
+    "flashTint": "rgba(247,246,240,0.16)",
+    "glowTint": "rgba(240,122,42,0.28)",
+    "darkOverlay": "rgba(8,10,14,0.38)",
+    "rule": "أي فلاش/هايلايت لازم يفضل داخل البالِتة: كريمي شفاف أو برتقالي SA+ بس. ممنوع لون تالت."
+  },
+  "durationFrames": {
+    "beatWindow": 12,
+    "flashIn": 3,
+    "flashHold": 4,
+    "flashOut": 5,
+    "speedLineSweep": 10,
+    "shakeBurst": 6,
+    "kineticWord": 14,
+    "cardSnap": 16,
+    "calloutSnap": 10,
+    "revealWipe": 9,
+    "transitionMorph": 8,
+    "transitionWhipAssist": 6,
+    "chapterHit": 24
+  },
+  "easing": {
+    "snapOut": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "snapIn": "cubic-bezier(0.7, 0, 0.84, 0)",
+    "punch": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+    "linear": "linear"
+  },
+  "flash": {
+    "peakOpacity": 0.16,
+    "tint": "rgba(247,246,240,0.16)",
+    "mixBlendMode": "screen",
+    "maxPerScene": 1,
+    "minGapFrames": 30,
+    "forbidOn": ["outro", "captionPill", "progressLine"]
+  },
+  "shake": {
+    "maxAmplitudePx": 6,
+    "decayFrames": 6,
+    "axis": "xy",
+    "onlyOn": ["reveal", "impact", "chapterHit"],
+    "forbidOn": ["proofCardHold", "longText", "caption"]
+  },
+  "speedLines": {
+    "count": 14,
+    "lengthPx": 220,
+    "strokeWidthPx": 2,
+    "color": "rgba(244,242,237,0.10)",
+    "hotColor": "rgba(240,122,42,0.35)",
+    "sweepFrames": 10,
+    "direction": "from-center"
+  },
+  "kineticText": {
+    "wordEnterFrames": 14,
+    "letterStaggerFrames": 2,
+    "translateYPx": 18,
+    "rotateDeg": -1.5,
+    "blurFromPx": 6,
+    "scaleFrom": 0.94,
+    "accentWordOnly": true
+  },
+  "beatSync": {
+    "bpmRange": [80, 100],
+    "defaultBpm": 92,
+    "snapToBeat": true,
+    "hitOnBeat": [1, 3],
+    "sfxLeadFrames": 2,
+    "rule": "كل reveal/flash/pop لازم يقع على beat 1 أو 3، مفيش حدث عشوائي بين البيتات."
+  },
+  "fastMotion": {
+    "note": "التحريك السريع: object بيتحرك بسرعة في ثوان قليلة مع speed ramp، مش حركة عشوائية. كل حركة ليها بداية ونهاية واضحة.",
+    "ramp": {
+      "easeInFrames": 4,
+      "cruiseFrames": 8,
+      "easeOutFrames": 6,
+      "peakScale": 1.06,
+      "blurAtPeakPx": 4
+    },
+    "slide": {
+      "distancePx": 908,
+      "durationFrames": 10,
+      "easing": "snapOut"
+    },
+    "whip": {
+      "distancePx": 1200,
+      "durationFrames": 6,
+      "blurPx": 10
+    },
+    "maxPerScene": 2,
+    "gapFrames": 24,
+    "forbidOn": ["caption", "progressLine", "longText"]
+  },
+  "screenRecording": {
+    "note": "تسجيل شاشة حقيقي (Screeencast) يُستخدم كمادة إثبات جوه ProofCard — مش صورة ثابتة.",
+    "capture": {
+      "resolution": "1920x1080 أو أعلى",
+      "fps": 60,
+      "format": "mp4 (h264)",
+      "cursor": "ظاهر · كبير · بنقرة واضحة",
+      "zoom": "خطوة واحدة في كل مرة · مفيش زووم متواصل",
+      "cleanup": "اقفل الإشعارات · افتح وضع الدونت ديسترب · امسح الـ tabs الزيادة"
+    },
+    "placement": {
+      "container": "ProofCard",
+      "width": 908,
+      "radius": 26,
+      "border": "1px solid rgba(240,122,42,0.55)",
+      "minInnerTextPx": 32,
+      "maxDurationSec": 8,
+      "crop": "central 16:9 → fit في الكارت"
+    },
+    "motion": {
+      "entry": "scale 0.96→1 + y 24→0 (16f)",
+      "pan": "يمين→شمال أو شمال→يمين 120px على 60f (بطيء)",
+      "reveal": "Clip / wipe 9f عند أول ظهور للنتيجة",
+      "sfx": "soft-click لكل نقرة + whoosh عند الدخول"
+    },
+    "rules": [
+      "مفيش شاشة فيها نص أقل من 32px بعد الزووم",
+      "مفيش تمرير سريع أثناء الكلام — قفّ على النتيجة",
+      "الشاشة مادة إثبات مش خلفية — تظهر 3–8s بس",
+      "لو فيها صوت تسجيل، اقطعه وخلي التعليق هو الصوت"
+    ]
+  },
+  "horizontalPan": {
+    "note": "التحريك يمين وشمال: اتجاه الحركة بيعتمد على معنى الجملة (قبل→بعد = يمين، بعد→قبل = شمال).",
+    "directions": {
+      "ltr": "من اليسار لليمين — استخدمه للنمو/الزيادة/الخطوة الجاية",
+      "rtl": "من اليمين لليسار — استخدمه للرجوع/المقارنة/التصحيح"
+    },
+    "values": {
+      "distancePx": 140,
+      "durationFrames": 12,
+      "staggerFrames": 4,
+      "blurPx": 3,
+      "opacityFrom": 0,
+      "scaleFrom": 0.97
+    },
+    "wipe": {
+      "widthPx": 240,
+      "durationFrames": 9,
+      "color": "rgba(240,122,42,0.35)"
+    }
+  },
+  "copyRules": {
+    "note": "الكلام المبهر: جمل قصيرة بتخلّي المشاهد يكمّل. ممنوع كلام إنشائي طويل.",
+    "patterns": [
+      "رقم مفاجئ + نتيجة: 'من 400 مشترك لـ 200 ألف في 7 شهور'",
+      "خطأ شائع: ' أول 30 ثانية هي سبب إن حد ما بيكمّلش'",
+      "كشف: 'هوريك بالشاشة بالكود اللي عمل كده'",
+      "مقارنة: 'قبل كده 3 دقائق، دلوقتي 30 ثانية'",
+      "سؤال مفتوح: 'ليه الفيديو بيموت عند 30 ثانية؟'"
+    ],
+    "limits": {
+      "maxWordsPerSentence": 8,
+      "maxSentencesPerScene": 2,
+      "oneIdeaPerScene": true,
+      "noIntro": true,
+      "noSubscribePitch": true
+    }
+  },
+  "sfxMap": {
+    "flashReveal": "sub-hit + soft-riser(6f)",
+    "kineticWord": "soft-tick لكل كلمة",
+    "speedLines": "short-whoosh",
+    "cardSnap": "click + whoosh-short",
+    "calloutSnap": "tick",
+    "chapterHit": "sub-hit + riser(8f)",
+    "transition": "whoosh",
+    "beatPulse": "low-thump خفيف كل beat"
+  },
+  "sfxMix": {
+    "sfxLufs": -18,
+    "musicLufs": -24,
+    "duckDb": -6,
+    "duckAttackMs": 80,
+    "duckReleaseMs": 250,
+    "masterLufs": -14,
+    "truePeakDb": -1.0
+  },
+  "rules": {
+    "maxFxEventsPerScene": 2,
+    "maxFlashCoverage": 0.12,
+    "noFxDuringSilence": true,
+    "noHardCut": true,
+    "preserveRtl": true,
+    "preserveAccentLock": true,
+    "preserveSafeArea": true,
+    "verifyTag": "[VERIFY] = استنتاج بصري غير مؤكد؛ لازم يتأكد منه المستخدم أو نموذج بيشوف الفريمات"
+  },
+  "qa": [
+    "أكسنت واحد #F07A2A · مفيش لون تالت",
+    "الف topping ≤ 12% من الكادر",
+    "مفيش FX على الكبشن أو شريط التقدم",
+    "كل Flash على beat · مفيش اتنين متتاليين",
+    "Shake ≤ 6px و ≤ 6f · مفيش shake على نص طويل",
+    "الترانزيشن morph/crossfade 6–10f · مفيش hard cut",
+    "الصوت -14 LUFS / -1.0 dBTP · مفيش قص تعليق",
+    "اتفرجت مرة بصوت ومرة صامت"
+  ]
+}

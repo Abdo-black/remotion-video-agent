@@ -1,0 +1,224 @@
+{
+  "name": "ASDASD",
+  "code": "asdasd-kinetic-explainer",
+  "version": "1.0.0",
+  "extends": "MONTAGE AI SIGNATURE v1.0",
+  "locale": "ar-first",
+  "derivedFrom": {
+    "analysis": "analysis/10-asdasd-trio-analysis.md",
+    "recipe": "recipes/09-asdasd-kinetic-explainer.md",
+    "references": "references/asdasd/",
+    "sources": [
+      { "id": "A", "file": "v1c044g50000dbq8uj7og65u5dijrlq0.mp4", "account": "omar..studio1", "duration": 56.52, "style": "stick-explainer" },
+      { "id": "B", "file": "v1c025g50000dbt23vnog65lrb4qj34g.mp4", "account": "gojo_ai2", "duration": 60.97, "style": "screencast-proof" },
+      { "id": "C", "file": "export_1794850239459.mov", "account": "user267725681", "duration": 50.57, "style": "saas-steps" }
+    ]
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "aspect": "9:16",
+    "fps": 30,
+    "safeArea": { "top": 220, "bottom": 320, "sides": 96 },
+    "grid": { "columns": 12, "gutter": 24, "margin": 96 },
+    "baseline": 8
+  },
+  "colors": {
+    "inheritFrom": "style.tokens.json#/colors",
+    "accent": "ember",
+    "accentLocked": true,
+    "modes": {
+      "light": {
+        "bg": "#F2EDE4",
+        "bgAlt": "#F7F4EC",
+        "surface": "#FFFFFF",
+        "text": "#12100E",
+        "textMuted": "#9A948A",
+        "border": "rgba(18,16,14,0.10)",
+        "accent": "#E8641F",
+        "accentSoft": "#F2A46B",
+        "glow": "none"
+      },
+      "ink": {
+        "bg": "#161A19",
+        "bgAlt": "#12100E",
+        "surface": "rgba(255,255,255,0.06)",
+        "text": "#F5F3EE",
+        "textMuted": "rgba(245,243,238,0.55)",
+        "border": "rgba(255,255,255,0.12)",
+        "accent": "#E8641F",
+        "accentSoft": "#F2A46B",
+        "glow": "0 0 60px rgba(232,100,31,0.45)"
+      }
+    },
+    "rejectedFromSources": [
+      { "source": "C", "colors": ["#261EB8", "#EAC43D"], "reason": "second accent — violates maxAccentsPerVideo" },
+      { "source": "B", "colors": ["#8CD147", "#298E40"], "reason": "accent replaced by ember" },
+      { "source": "A", "colors": ["#542C76", "#D1804E"], "reason": "scene hue replaced by neutral modes" }
+    ]
+  },
+  "typography": {
+    "inheritFrom": "style.tokens.json#/typography",
+    "families": ["IBM Plex Sans Arabic", "Inter Tight"],
+    "roles": {
+      "hero": { "token": "displayXL", "arabic": true },
+      "sceneTitle": { "token": "displayM", "maxWords": 6 },
+      "caption": { "token": "title", "arabicSize": 64 },
+      "chapterNumber": { "token": "displayXL", "tabularNums": true },
+      "label": { "token": "label" },
+      "chip": { "token": "title" }
+    },
+    "forbidden": ["stroke on text", "more than 2 families", "justify"]
+  },
+  "signature": {
+    "progressPath": {
+      "enabled": true,
+      "y": 220,
+      "width": 880,
+      "line": { "width": 1, "color": "rgba(18,16,14,0.10)" },
+      "fill": { "width": 2, "color": "#E8641F" },
+      "dot": { "size": 14, "color": "#E8641F", "drift": 2 },
+      "flag": { "size": 28, "color": "#E8641F" },
+      "progress": "frame / totalFrames",
+      "hiddenOn": ["chapter", "outro"]
+    },
+    "chapterRail": {
+      "enabled": true,
+      "exclusiveWith": "progressPath",
+      "count": { "min": 4, "max": 6 },
+      "box": { "size": 28, "radius": 8, "gap": 12 },
+      "states": {
+        "done": "accent filled",
+        "current": "accent outline 2px",
+        "todo": "hairline outline"
+      },
+      "anchor": "top-right"
+    },
+    "stickAnchor": {
+      "head": { "size": 34 },
+      "body": { "stroke": 2.5, "length": 320 },
+      "color": "text",
+      "accessoryColor": "accent",
+      "maxPerScene": 2,
+      "secondaryOpacity": 0.3
+    },
+    "captionChip": {
+      "maxWords": 6,
+      "width": { "max": 880 },
+      "height": 96,
+      "radius": 999,
+      "background": "rgba(255,255,255,0.92)",
+      "shadow": "0 18px 40px -12px rgba(18,16,14,0.18)",
+      "accentWord": {
+        "background": "#E8641F",
+        "color": "#FFFFFF",
+        "padding": "8px 24px",
+        "radius": 999,
+        "maxShareOfSentence": 0.35,
+        "delay": 4
+      },
+      "dark": { "background": "rgba(255,255,255,0.08)", "border": "rgba(255,255,255,0.14)" }
+    },
+    "proofCard": {
+      "width": 900,
+      "radius": 24,
+      "shadow": "0 18px 40px -12px rgba(18,16,14,0.18)",
+      "tilt": { "min": -2, "max": 2 },
+      "perspective": 1200,
+      "kenBurns": { "from": 1.0, "to": 1.04, "maxPan": 40 },
+      "minInnerTextPx": 34,
+      "ghostUI": { "count": 3, "opacity": 0.06, "blur": 10 }
+    },
+    "markerHighlight": {
+      "heightRatio": 0.42,
+      "background": "rgba(232,100,31,0.18)",
+      "radius": 6,
+      "mode": "wipe-right-to-left",
+      "frames": 8,
+      "lead": 2
+    },
+    "chapterCard": {
+      "background": "graphite",
+      "accentBackgroundAllowedOnce": true,
+      "label": { "text": "الخطوة", "color": "#E8641F" },
+      "number": { "token": "displayXL", "color": "#F5F3EE", "offsetShadow": "8px 8px 0 rgba(0,0,0,0.18)" },
+      "pill": { "background": "#E8641F", "color": "#FFFFFF" },
+      "duration": { "min": 24, "max": 36 }
+    }
+  },
+  "sceneTypes": {
+    "story": { "durationFrames": [120, 180], "maxElements": 4, "requires": ["stickAnchor", "captionChip"] },
+    "proof": { "durationFrames": [150, 240], "maxElements": 5, "requires": ["proofCard", "captionChip"] },
+    "chapter": { "durationFrames": [24, 36], "maxElements": 3, "requires": ["chapterCard"] }
+  },
+  "transitions": {
+    "hardCutAllowed": false,
+    "default": { "type": "morph", "frames": 8 },
+    "map": [
+      { "from": "story", "to": "story", "type": "ribbonWipe", "frames": 6, "easing": "linear" },
+      { "from": "any", "to": "chapter", "type": "dipToColor", "frames": 20, "breakdown": { "fadeIn": 4, "hold": 8, "fadeOut": 8 } },
+      { "from": "chapter", "to": "any", "type": "cardSwing", "frames": 8, "maxRotationY": 8 },
+      { "from": "story", "to": "proof", "type": "morph", "frames": 8 },
+      { "from": "any", "to": "outro", "type": "morph", "frames": 8 }
+    ]
+  },
+  "motion": {
+    "inheritFrom": "style.tokens.json#/motion",
+    "extensions": {
+      "ribbonWipe": { "frames": 6, "easing": "linear", "bandWidth": 260, "angle": -12 },
+      "cardSwing": { "frames": 8, "rotationY": 8, "easing": "cubic-bezier(0.16, 1, 0.3, 1)" },
+      "markerSweep": { "frames": 8, "easing": "cubic-bezier(0.16, 1, 0.3, 1)" },
+      "numberSlide": { "frames": 12, "x": 80, "blurFrom": 6 },
+      "pillPop": { "frames": 6, "scaleFrom": 0.9 },
+      "wobble": { "frames": 4, "deg": 2, "drawingsOnly": true, "once": true }
+    },
+    "forbidden": ["spin", "glitch", "whip pan", "strong bounce", "snap zoom", "persistent motion blur"],
+    "staticHoldMax": 1.5
+  },
+  "audio": {
+    "inheritFrom": "style.tokens.json#/audio",
+    "music": {
+      "genre": "warm lo-fi / cinematic ambient",
+      "bpm": [90, 110],
+      "instruments": ["piano", "pad", "soft kick", "clap", "shaker", "sub bass"],
+      "lufs": -24,
+      "duckDb": -6,
+      "duckAttackMs": 80,
+      "duckReleaseMs": 250,
+      "preRollFrames": 2,
+      "chapterDrumsCutFrames": 6
+    },
+    "sfxMap": {
+      "sceneChange": "whoosh",
+      "accentReveal": "sub-hit",
+      "textReveal": "soft-tick",
+      "chapterCard": "whoosh + sub-hit",
+      "icon": "pop",
+      "proofCard": "whoosh-short + click"
+    },
+    "sfxLufs": -18,
+    "silence": { "beforePayoff": 3, "beforeChapter": 2 },
+    "master": { "lufs": -14, "truePeakDb": -1.0 },
+    "rejectedFromSources": [
+      { "source": "A", "lufs": -19.8, "truePeak": 0.1 },
+      { "source": "B", "lufs": -13.9, "truePeak": 0.0 },
+      { "source": "C", "lufs": -17.9, "truePeak": -5.8 }
+    ]
+  },
+  "rules": {
+    "maxAccentsPerVideo": 1,
+    "maxAccentCoverage": 0.1,
+    "minNegativeSpace": 0.55,
+    "maxWordsPerLine": 6,
+    "maxElementsOnScreen": 5,
+    "maxFontFamilies": 2,
+    "maxIdeasPerScreen": 1,
+    "minReadingTimePerWord": 0.35,
+    "hookDuration": 0.8,
+    "maxStaticHold": 1.5,
+    "colorModeChangesPer20s": 1,
+    "progressIndicator": "one of: progressPath | chapterRail"
+  },
+  "useWhen": ["explainer", "tutorial-steps", "tool-review", "journey-story", "short-form-20-60s"],
+  "avoidWhen": ["product-ad-10s", "outro-only", "longform-16x9"]
+}

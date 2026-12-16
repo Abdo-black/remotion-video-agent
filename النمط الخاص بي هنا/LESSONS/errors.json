@@ -1,0 +1,1061 @@
+{
+  "version": 1,
+  "updated": "2026-12-16",
+  "entries": [
+    {
+      "id": "ERR-001",
+      "date": "2026-11-17",
+      "project": "cybersecurity-zzzzvvvv",
+      "area": "audio",
+      "severity": "high",
+      "title": "الصوت بيتقص وبيبان متقطع",
+      "symptom": "التعليق الصوتي بيتقطع في نص الجمل، والحركة بتبان بطيئة، والمدة النهائية أطول من الصوت.",
+      "cause": "الكومبوزيشن في Root.tsx كان fps={60} والتوقيت كله محسوب على 30 (timing.ts). الـ Sequence بيقرأ الفريمات على 60 فالصوت بيتقطع والحركة تبطأ للنص.",
+      "fix": "خلّي fps جاي من timing.ts: <Composition fps={FPS} />. أي رقم ثابت في Root ممنوع.",
+      "commands": [
+        "npx remotion compositions   # اتأكد إن fps=30 في الكومبوزيشن",
+        "npx tsc --noEmit"
+      ],
+      "prevention": "fps مصدره الوحيد src/timing.ts. قبل أي رندر: remotion compositions واتأكد fps وdurationInFrames.",
+      "tags": [
+        "fps",
+        "desync",
+        "root"
+      ]
+    },
+    {
+      "id": "ERR-002",
+      "date": "2026-11-17",
+      "project": "cybersecurity-zzzzvvvv",
+      "area": "audio",
+      "severity": "high",
+      "title": "أول/آخر كلمة في كل ملف صوتي بتتقص",
+      "symptom": "الكلام بيبدأ متأخر أو آخر مقطع ضايع، وده بيبان أوضح في الفواصل بين الفصول.",
+      "cause": "prep-vo.mjs كان بيشيل السكوت بـ silenceremove من أول وآخر الملف — وبياكل أول وآخر جزء من الكلام نفسه.",
+      "fix": "مفيش أي قص: تحويل 48kHz mono + loudnorm -14 LUFS بس. السكوت في الأول/الآخر بيتملّى بـ lead/tail في timing.ts.",
+      "commands": [
+        "npm run vo:prep",
+        "npm run vo:sync",
+        "ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 public/voiceover/vo-01.wav"
+      ],
+      "prevention": "قاعدة ثابتة: طول الملف المعالَج = طول الأصل بالحرف. أي سكربت بيقص صوت = مرفوض.",
+      "tags": [
+        "voiceover",
+        "silenceremove",
+        "prep"
+      ]
+    },
+    {
+      "id": "ERR-003",
+      "date": "2026-11-18",
+      "project": "cybersecurity-zzzzvvvv",
+      "area": "audio",
+      "severity": "medium",
+      "title": "تسجيل جديد اتحط ومفيش حاجة اتغيرت",
+      "symptom": "المستخدم بيسجل الصوت تاني ويحطه في public/voiceover، وبعد vo:all المدة بتفضل زي ما هي.",
+      "cause": "prep-vo.mjs بيقرأ من public/voiceover/original/<id>.wav لو موجود، ومش بيلمس النسخة الحيّة.",
+      "fix": "الملف الجديد لازم يتحط في public/voiceover/original/ ويستبدل القديم بـ نفس الاسم، وبعدها npm run vo:all.",
+      "commands": [
+        "ls -lh public/voiceover/original/",
+        "npm run vo:all",
+        "cat src/voiceover.data.ts"
+      ],
+      "prevention": "في أي طلب تسجيل جديد: قول للمستخدم المكان الصح (original/) في نفس الرسالة.",
+      "tags": [
+        "voiceover",
+        "original",
+        "workflow"
+      ]
+    },
+    {
+      "id": "ERR-004",
+      "date": "2026-11-18",
+      "project": "cybersecurity-zzzzvvvv",
+      "area": "audio",
+      "severity": "high",
+      "title": "مطلوب شيل جملة من ملف صوتي متصل",
+      "symptom": "لازم تتشال فقرة (زي «اشتركوا في القناة») من ملف واحد فيه كل الخاتمة، والقص العشوائي بياكل كلام.",
+      "cause": "الملف متصل، وحدود الجمل مش معروفة.",
+      "fix": "1) خد نسخة احتياطية. 2) شغّل silencedetect. 3) اقص عند بداية سكوت ≥0.35s مش أقل من 1s بعيد عن الكلام. 4) من غير fade. 5) سجّل الجملة الجديدة كملف لوحدها وفصل جديد.",
+      "commands": [
+        "cp public/voiceover/original/vo-06.wav /tmp/opencode/vo-backup/vo-06-full.wav",
+        "ffmpeg -i public/voiceover/original/vo-06.wav -af silencedetect=noise=-35dB:d=0.30 -f null -",
+        "ffmpeg -y -i vo-06-full.wav -t 16.15 -ar 48000 -ac 1 public/voiceover/original/vo-06.wav"
+      ],
+      "prevention": "النسخة الأصلية الكاملة تتخزن دايمًا. القص عند سكوت + توثيق اللي اتشال في HANDOFF.",
+      "tags": [
+        "voiceover",
+        "silencedetect",
+        "trim",
+        "cta"
+      ]
+    },
+    {
+      "id": "ERR-005",
+      "date": "2026-11-18",
+      "project": "cybersecurity-zzzzvvvv",
+      "area": "timing",
+      "severity": "medium",
+      "title": "المشهد بيتغير قبل ما الجملة تخلص",
+      "symptom": "الصورة بتنتقل للمشهد اللي بعده والراوي لسه بيكمل الجملة القديمة.",
+      "cause": "المشاهد بتتقسم بنسبة طول النص (وزن الحروف) — وده تقريب مش قياس. جملة فيها وقفات كتير بتاخد وقت أطول من وزنها.",
+      "fix": "قِس حدود الكلام بسكوت حقيقي (silencedetect)، وحط weight صريح لكل مشهد في SCENES_DEF بدل الاعتماد على الحروف.",
+      "commands": [
+        "ffmpeg -i public/voiceover/vo-06.wav -af silencedetect=noise=-35dB:d=0.30 -f null -",
+        "node LESSONS/../../../scripts/print-timing.mjs"
+      ],
+      "prevention": "أول تسجيل جديد: اطبع حدود السكوت، وقارنها ببدايات المشاهد قبل الرندر.",
+      "tags": [
+        "timing",
+        "weight",
+        "sync"
+      ]
+    },
+    {
+      "id": "ERR-006",
+      "date": "2026-11-18",
+      "project": "cybersecurity-zzzzvvvv",
+      "area": "render",
+      "severity": "low",
+      "title": "remotion still بيفشل على فريم 1",
+      "symptom": "RangeError: Cannot use frame 1: Duration of composition is 1, therefore the highest frame that can be rendered is 0",
+      "cause": "<Still> مدته فريم واحد بطبيعته، فمفيش فريم 1.",
+      "fix": "استخدم --frame=0 مع أي <Still> (مصغرة/بوستر).",
+      "commands": [
+        "npx remotion still Thumbnail-Cybersecurity out/thumbnail.png --frame=0"
+      ],
+      "prevention": "Still = فريم 0 دايمًا. الـ Composition العادي هو اللي بيتنقل فيه.",
+      "tags": [
+        "still",
+        "thumbnail",
+        "cli"
+      ]
+    },
+    {
+      "id": "ERR-007",
+      "date": "2026-11-18",
+      "project": "cybersecurity-zzzzvvvv",
+      "area": "tooling",
+      "severity": "medium",
+      "title": "الستوديو بيقع/بيتقفل مع الجلسة",
+      "symptom": "أمر `npx remotion studio` بيشتغل ثم بيموت أول ما الجلسة تخلص.",
+      "cause": "أمر طويل في الـ foreground بيتربط بالجلسة.",
+      "fix": "افتحه تلقائيًا بـ setsid nohup ... & مع لوج في /tmp/opencode/studio.log، وبعدين تحقق من HTTP 200. القاعدة الجديدة (بطلب من المستخدم 2026-11-26): الـ AI هو اللي بيفتح الاستوديو بعد التنفيذ.",
+      "commands": [
+        "setsid nohup npx remotion studio --port=3333 --no-open > /tmp/opencode/studio.log 2>&1 < /dev/null &",
+        "curl -s -o /dev/null -w '%{http_code}' http://localhost:3333/"
+      ],
+      "prevention": "قاعدة AGENTS.md #11 (المحدَّثة): افتح الاستوديو تلقائيًا بعد التنفيذ وخليه شغّال؛ ماتقفلوش إلا لو المستخدم طلب ده.",
+      "tags": [
+        "studio",
+        "process",
+        "session"
+      ]
+    },
+    {
+      "id": "ERR-008",
+      "date": "2026-11-18",
+      "project": "cybersecurity-zzzzvvvv",
+      "area": "tooling",
+      "severity": "low",
+      "title": "ffmpeg concat بيدور على الملفات في مكان غلط",
+      "symptom": "Impossible to open '/tmp/opencode/public/voiceover/vo-01.wav'",
+      "cause": "المسارات النسبية في ملف concat بتتحسب نسبة لمكان ملف اللستة نفسه مش لمكان التنفيذ.",
+      "fix": "اكتب مسارات مطلقة في ملف اللستة.",
+      "commands": [
+        "printf \"file '%s/public/voiceover/vo-01.wav'\\n\" \"$PWD\" > /tmp/opencode/vo-list.txt",
+        "ffmpeg -f concat -safe 0 -i /tmp/opencode/vo-list.txt -c:a libmp3lame -q:a 4 out/check-voiceover.mp3"
+      ],
+      "prevention": "concat = مسارات مطلقة دايمًا.",
+      "tags": [
+        "ffmpeg",
+        "concat",
+        "paths"
+      ]
+    },
+    {
+      "id": "ERR-009",
+      "date": "2026-11-18",
+      "project": "cybersecurity-zzzzvvvv",
+      "area": "layout",
+      "severity": "medium",
+      "title": "عنوان عربي طويل بيخرج بره الكادر",
+      "symptom": "سطر زي «بيحمي كل حاجة مهمة» بيتقص من الجناب أو يزحف على الكارت.",
+      "cause": "مقاس الخط ثابت لكل العناوين، وطول السطر العربي بيتغير جدًا.",
+      "fix": "مقاس تلقائي: size = clamp(k / عدد الحروف, min, cap) — في كيت 16:9: autoSize(text, 98, 54, 1500) للعناوين و(196, 96, 2700) للهيرو.",
+      "commands": [
+        "grep -n \"autoSize\" src/landscape/kit16.tsx"
+      ],
+      "prevention": "أي نص عربي متغير الطول لازم يعدي على autoSize، ومن غير ما تنسى إن الـ prop لو له default بيقتل الحساب.",
+      "tags": [
+        "arabic",
+        "overflow",
+        "autosize"
+      ]
+    },
+    {
+      "id": "ERR-010",
+      "date": "2026-11-18",
+      "project": "cybersecurity-zzzzvvvv",
+      "area": "layout",
+      "severity": "high",
+      "title": "تحويل فيديو 9:16 إلى 16:9",
+      "symptom": "كل المشاهد متظبطة بالبكسل على 1080×1920، وتغيير المقاس بيكسر كل حاجة.",
+      "cause": "التصميم العمودي مبني على مواضع مطلقة (top/height) لعنوان فوق كارت فوق كبشن.",
+      "fix": "اعمل كيت عريض جديد (kit16) بتخطيط عمودين: اليمين كلام واليسار كارت، بنفس التوكنات والحركة — من غير ما تلمس النسخة العمودية. الكارت بيحتفظ بمقاسه (900×h) فيبقى الفن الداخلي زي ما هو.",
+      "commands": [
+        "npx tsc --noEmit",
+        "npx remotion still ZZZZVVVV-Cybersecurity-16x9 /tmp/x.png --frame=534 --scale=0.6"
+      ],
+      "prevention": "ملفات الكيت منفصلة لكل مقاس (kit.tsx / kit16.tsx) ونفس timing.ts — عشان الصوت يفضل متزامن في النسختين.",
+      "tags": [
+        "16:9",
+        "layout",
+        "redesign",
+        "kit"
+      ]
+    },
+    {
+      "id": "ERR-011",
+      "date": "2026-11-18",
+      "project": "cybersecurity-zzzzvvvv",
+      "area": "layout",
+      "severity": "low",
+      "title": "الكارت أعرض من المتوقع وبيخبط في عمود الكلام",
+      "symptom": "الكارت بياخد مساحة أكبر من width اللي حددته، والمسافة بينه وبين النص بتختفي.",
+      "cause": "box-sizing الافتراضي content-box، فـ padding بيتضاف على العرض.",
+      "fix": "حط boxSizing: 'border-box' على أي عنصر بتحدد له عرض + padding في تخطيط بعمودين.",
+      "commands": [
+        "grep -n \"border-box\" src/landscape/kit16.tsx"
+      ],
+      "prevention": "أي تخطيط بعمودين: احسب padX + cardW + gap + textW + padX واتأكد = عرض الكادر بالظبط.",
+      "tags": [
+        "box-sizing",
+        "card",
+        "columns"
+      ]
+    },
+    {
+      "id": "ERR-012",
+      "date": "2026-11-18",
+      "project": "cybersecurity-zzzzvvvv",
+      "area": "audio",
+      "severity": "medium",
+      "title": "الصوت بيتنفس/بيعلو ويهدى لوحده بعد التطبيع",
+      "symptom": "مستوى الصوت مش ثابت بين الفصول.",
+      "cause": "loudnorm بتمريرة واحدة بيغير مستوى الصوت بشكل متغير.",
+      "fix": "تمريرتين: الأولى بتحسب measured_I/TP/LRA/thresh، والتانية بتحطها مع linear=true.",
+      "commands": [
+        "npm run vo:prep   # السكربت بيعمل التمريرتين"
+      ],
+      "prevention": "متستخدمش loudnorm مباشرة من غير قياس. اتأكد إن كل ملف طالع -14 LUFS.",
+      "tags": [
+        "loudnorm",
+        "levels"
+      ]
+    },
+    {
+      "id": "ERR-013",
+      "date": "2026-11-18",
+      "project": "cybersecurity-zzzzvvvv",
+      "area": "render",
+      "severity": "medium",
+      "title": "الرندر الكامل بياكل وقت/كردتس على الفاضي",
+      "symptom": "كل تعديل صغير بيتبعه رندر 8–12 دقيقة، أو مراجعة عشرات الصور.",
+      "cause": "مفيش تحقق رخيص قبل الرندر الكامل.",
+      "fix": "راجع 4–6 ستِلات عند منتصف المشاهد الحرجة (hero · كارت · عنوان + سكة · خاتمة)، بمقاس --scale=0.6. لو تمام → رندر كامل.",
+      "commands": [
+        "node -e \"require('esbuild').buildSync({entryPoints:['src/timing.ts'],bundle:true,outfile:'/tmp/t.cjs',platform:'node',format:'cjs'});console.log(require('/tmp/t.cjs').SCENES.map(s=>s.id+' '+s.start))\"",
+        "npx remotion still ZZZZVVVV-Cybersecurity-16x9 /tmp/s1.png --frame=534 --scale=0.6"
+      ],
+      "prevention": "3–4 ستِلات حرجة كفاية — ممنوع مراجعة 24 مشهد صورة صورة.",
+      "tags": [
+        "render",
+        "stills",
+        "credits",
+        "qa"
+      ]
+    },
+    {
+      "id": "ERR-014",
+      "date": "2026-11-18",
+      "project": "cybersecurity-zzzzvvvv",
+      "area": "content",
+      "severity": "medium",
+      "title": "طلب «شيل الاشتراك» ناقص",
+      "symptom": "الزرار اتشال من مشهد واحد، وفضل في مشهد تاني، أو الصوت لسه بيقول «متنسوش الاشتراك».",
+      "cause": "الـ CTA موجود في أكتر من مكان: عنصر مرئي + نص صوتي + خلفية/مصغرة.",
+      "fix": "grep على الكلمة في src كله، وشيل كل تكرار، وظبط الصوت (قص عند سكوت) أو سجّل بديل.",
+      "commands": [
+        "grep -rn \"اشترك\\|SubscribeButton\" src/",
+        "grep -rn \"اشترك\" public/ 2>/dev/null"
+      ],
+      "prevention": "أي طلب «شيل/غيّر» → دور في الكود والصوت والمصغرة والوصف قبل ما تقول خلصت.",
+      "tags": [
+        "cta",
+        "subscribe",
+        "grep"
+      ]
+    },
+    {
+      "id": "ERR-015",
+      "date": "2026-11-18",
+      "project": "cybersecurity-zzzzvvvv",
+      "area": "layout",
+      "severity": "medium",
+      "title": "مقاس الخط التلقائي مش شغال ومحدش واخد باله",
+      "symptom": "غيّرت autoSize لكن حجم النص على الشاشة ما اتغيرش.",
+      "cause": "الـ prop ليه قيمة افتراضية (size = 150)، والكود كان بيسأل size ? size : autoSize(...) — فالشرط دايمًا true.",
+      "fix": "شيل الـ default من الـ prop واسأل size ?? autoSize(...).",
+      "commands": [
+        "grep -n \"size = \\|size ??\" src/landscape/kit16.tsx"
+      ],
+      "prevention": "أي prop بيغلب حساب تلقائي: لازم يكون undefined افتراضيًا.",
+      "tags": [
+        "props",
+        "defaults",
+        "autosize",
+        "bug"
+      ]
+    },
+    {
+      "id": "ERR-016",
+      "date": "2026-11-18",
+      "project": "cybersecurity-zzzzvvvv",
+      "area": "tooling",
+      "severity": "low",
+      "title": "تسجيل المستخدم بصيغة/معدل مختلف",
+      "symptom": "ملف التسجيل 24kHz أو ستيريو أو mp3، والـ sync بيقيس غلط.",
+      "cause": "المعدل/القنوات مختلفة عن باقي الملفات.",
+      "fix": "prep-vo بيحوّل أي صيغة لـ 48kHz mono. متعملش تحويل يدوي — سيب السكربت.",
+      "commands": [
+        "ffprobe -v error -show_entries stream=sample_rate,channels -of default=nw=1 <file>"
+      ],
+      "prevention": "كل التسجيلات بتتحط زي ما هي في original/ والسكربت بيتصرف.",
+      "tags": [
+        "voiceover",
+        "format",
+        "48k"
+      ]
+    },
+    {
+      "id": "ERR-017",
+      "date": "2026-11-18",
+      "project": "ai-danger-stickory",
+      "area": "tooling",
+      "severity": "low",
+      "title": "faster-whisper بيفشل في قراءة WAV بسبب PyAV",
+      "symptom": "TypeError: open() got an unexpected keyword argument 'metadata_errors' عند تفريغ الصوت",
+      "cause": "نسخة PyAV القديمة مش متوافقة مع faster-whisper الجديد في decode_audio",
+      "fix": "فك الصوت بـ ffmpeg pipe إلى s16le 16k mono، ومرّر numpy array لـ model.transcribe بدل المسار",
+      "commands": [
+        "ffmpeg -v error -i in.wav -f s16le -ac 1 -ar 16000 -",
+        "python3 -c \"import numpy as np\""
+      ],
+      "prevention": "أي تفريغ محلي: ffmpeg -f s16le -ar 16000 -ac 1 - | np.frombuffer(...) بدل ما تسلّم المسار للمكتبة",
+      "tags": [
+        "whisper",
+        "pyav",
+        "transcribe"
+      ]
+    },
+    {
+      "id": "ERR-018",
+      "date": "2026-11-18",
+      "project": "ai-danger-stickory",
+      "area": "timing",
+      "severity": "medium",
+      "title": "فجوات سوداء بين المشاهد لما الـ Sequence مبياخدش مدة الـ gap",
+      "symptom": "فريمات فاضية (خلفية سودا) بين مشهد ومشهد، وكارت الفصل مش بيظهر خالص",
+      "cause": "sync-timing بيحسب after (gap) جوه from بتاع المشهد اللي بعده، لكن الـ Sequence كان durationInFrames=frames بس — فالجزء الأخير من كل مشهد مبقاش متغطي؛ وكارت الفصل مكانش متسجل في Video.tsx أصلًا",
+      "fix": "durationInFrames = scene.frames + scene.after لكل Sequence، وإضافة after للـ SceneTiming، ورسم ChapterCard جوه سيكوينس الفصل",
+      "commands": [
+        "node scripts/sync-timing.mjs",
+        "npx remotion still AIDanger-Stickory out/x.png --frame=420"
+      ],
+      "prevention": "أي تايم لاين مولَّد بفجوات: كل سيكوينس لازم يغطي frames+after، واعمل still عند حدود كل مشهدين للتأكد إن مفيش فريم أسود",
+      "tags": [
+        "timing",
+        "sequence",
+        "black-frames",
+        "chapter"
+      ]
+    },
+    {
+      "id": "ERR-019",
+      "date": "2026-11-18",
+      "project": "ai-danger-stickory",
+      "area": "tooling",
+      "severity": "low",
+      "title": "eslint بيوقف على <img> جوه Remotion",
+      "symptom": "خطأ @remotion/warn-native-media-tag: Prefer the <Img /> tag",
+      "cause": "استخدام <img> العادي بدل <Img> من remotion — الصورة مش بتستنى التحميل وقت الرندر",
+      "fix": "استبدل <img> بـ <Img> من remotion (نفس props) — التحميل بيبقى مضمون قبل الفريم",
+      "commands": [
+        "npx eslint src"
+      ],
+      "prevention": "أي صورة/لوجو في الكومبوزيشن: <Img> من remotion من أول مرة",
+      "tags": [
+        "eslint",
+        "img",
+        "remotion"
+      ]
+    },
+    {
+      "id": "ERR-020",
+      "date": "2026-11-18",
+      "project": "ai-danger-stickory",
+      "area": "layout",
+      "severity": "low",
+      "title": "زر اشتراك مكرر مرتين في نفس الكادر",
+      "symptom": "في مشهد الخاتمة ظهر زر «اشترك» مرتين: واحد في بيل اللايك/الاشتراك فوق وواحد في وسط الكادر — شكلهم غلطة",
+      "cause": "إعادة استخدام سيكوينس LikeCursor كامل في الخاتمة، مع إن الخاتمة أصلًا فيها CTA نصي بنفس الزر",
+      "fix": "شيل بيل LikeCursor من الخاتمة، وأضف مكوّن TapCursor صغير جوه زر «اشترك» نفسه (نفس المؤشر + نبضة ضغط) — يبقى المؤشر بيدوس الزر الحقيقي",
+      "commands": [
+        "npx remotion still AIDanger-Stickory out/x.png --frame=1265"
+      ],
+      "prevention": "أي عنصر UI متكرر (زر/بيل) لازم يظهر مرة واحدة في الكادر؛ لو محتاج مؤشر على زر موجود، حط المؤشر جوه الزر مش بيل جديد",
+      "tags": [
+        "layout",
+        "cta",
+        "duplicate",
+        "cursor"
+      ]
+    },
+    {
+      "id": "ERR-021",
+      "date": "2026-11-26",
+      "project": "websites-zzzzvvvv",
+      "area": "layout",
+      "severity": "medium",
+      "title": "كبشن ZZZZVVVV مقلوب والچب مقصوص",
+      "symptom": "ترتيب كلمات الكبشن السفلي طلع معكوس (LTR بدل RTL)، والكلمة داخل الأكسنت چب اتقصّت من الجنب",
+      "cause": "حاوية الكبشن كانت flex-direction: row-resover مع direction: rtl، فاتقلب الترتيب مرتين؛ وحجم الخط الثابت 48px خلّى الكلمات الطويلة أكبر من maxWidth 880",
+      "fix": "خلي flex-direction: row جوّه direction: rtl، وقلّل حجم الخط تلقائيًا حسب عدد حروف الكابشن (أكتر من 30 حرف → 37px، أكتر من 24 → 40px)",
+      "commands": [
+        "npx remotion still ZZZZVVVV-Websites out/stills/f40.png --frame=40 --scale=0.5 --log=error"
+      ],
+      "prevention": "أي كبشن RTL: اختبر ترتيب الكلمات بستيل واحد على الأقل، واعمل auto-fit للحجم قبل الرندر",
+      "tags": [
+        "caption",
+        "rtl",
+        "kit",
+        "typography"
+      ]
+    },
+    {
+      "id": "ERR-022",
+      "date": "2026-11-26",
+      "project": "websites-zzzzvvvv",
+      "area": "layout",
+      "severity": "medium",
+      "title": "فراغ أبيض كبير جوه كروت الإثبات",
+      "symptom": "كارت الطلبات واللاندينج فيهم مساحة بيضاء فاضية في الآخر، والكارت نفسه أطول من المحتوى",
+      "cause": "العناصر الداخلية كانت بارتفاعات ثابتة ومفيش flex fill، فالمحتوى اتجمع في الأعلى والباقي فضل فاضي",
+      "fix": "حوّل الحاوية لـ flex column، خلي البطاقة الوسطى flex:1، وثبّت الزر في الآخر؛ وقلّل ارتفاع ProofCard للمشاهد s05/s08/s09",
+      "commands": [
+        "npx remotion still ZZZZVVVV-Websites out/stills/f240.png --frame=240 --scale=0.5 --log=error"
+      ],
+      "prevention": "أي ProofCard: تأكد إن المحتوى بيملا الكارت أو قلّل الارتفاع — افحص STILL في آخر المشهد قبل التسليم",
+      "tags": [
+        "proof-card",
+        "flex",
+        "layout",
+        "stills"
+      ]
+    },
+    {
+      "id": "ERR-023",
+      "date": "2026-11-26",
+      "project": "websites-zzzzvvvv",
+      "area": "layout",
+      "severity": "low",
+      "title": "بارات الإثبات غير مرئية على الخلفية cream",
+      "symptom": "بارات مراحل القمع كانت Z.colors.mist على bgAlt فبقت مختفية، والأسهم/الأرقام ما كانتش مقروءة",
+      "cause": "الـ mist قريب جدًا من الـ cream في الإضاءة، وعدد البارات الأكسنت كان أكتر من الـ 10% المسموح",
+      "fix": "استخدم rgba(18,16,14,0.16) للبارات العادية وrgba(18,16,14,0.08) للمسار، وخلي الأكسنت لقيمة واحدة بس؛ أضف toLocaleString للأرقام",
+      "commands": [
+        "npx remotion still ZZZZVVVV-Websites out/stills/f860.png --frame=860 --scale=0.5 --log=error"
+      ],
+      "prevention": "قبل أي بار على خلفية فاتحة: اعمل فرق إضاءة كافي (>=20%) وافحص الستيل بصريًا",
+      "tags": [
+        "contrast",
+        "accent",
+        "funnel",
+        "tokens"
+      ]
+    },
+    {
+      "id": "ERR-024",
+      "date": "2026-11-26",
+      "project": "websites-zzzzvvvv",
+      "area": "audio",
+      "severity": "medium",
+      "title": "الماستر بعد المكس أعلى من -14 LUFS",
+      "symptom": "بعد رندر MP4، قياس ebur128 طلع I=-11.9 LUFS وTP=-0.5 dBFS رغم إن الصوت المفرد كان -14.96",
+      "cause": "تطبيع التعليق لوحده مش كفاية: الموسيقى والمؤثرات رفعواIntegrated level للمكس النهائي",
+      "fix": "ثنائي-pass loudnorm على الملف الناتج: اقرأ measured_I/TP/LRA/thresh بـ print_format=json، ثم طبّق loudnorm=I=-14:TP=-1.0:LRA=7:measured_*:linear=true مع -c:v copy و AAC 192k",
+      "commands": [
+        "ffmpeg -i out/video.mp4 -af loudnorm=I=-14:TP=-1.0:LRA=7:print_format=json -f null -",
+        "ffmpeg -i out/video.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.0:LRA=7:measured_I=... -c:a aac -b:a 192k out/master.mp4"
+      ],
+      "prevention": "بعد كل رندر: ffmpeg ebur128 على MP4 النهائي وتأكد إن I≈-14 وTP≤-1.0 قبل التسليم",
+      "tags": [
+        "master",
+        "loudnorm",
+        "ebur128",
+        "export"
+      ]
+    },
+    {
+      "id": "ERR-025",
+      "date": "2026-11-27",
+      "project": "channel-stats-zzzzvvvv",
+      "area": "tooling",
+      "severity": "high",
+      "title": "Remotion وESLint وقوعين على Node 18 — محتاجين Node 20",
+      "symptom": "remotion studio بيقع بـ Rspack requires Node.js 20.19، وeslint بيفشل بـ util.styleText is not a function",
+      "cause": "النظام شغّال على Node v18.19.1 وRemotion 4.0.543 + ESLint 10 محتاجين Node >=20",
+      "fix": "شغّل الأوامر بنسخة nvm الأحدث: export PATH=/home/abdo/.nvm/versions/node/v20.20.2/bin:/home/abdo/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/abdo/.local/bin قبل npx remotion studio / still / eslint",
+      "commands": [
+        "export PATH=$HOME/.nvm/versions/node/v20.20.2/bin:$PATH",
+        "npx remotion studio --port=3333 --no-open"
+      ],
+      "prevention": "أول أمر في أي مشروع Remotion جديد: node -v — لو أقدم من 20 ا prepend مسار nvm في كل shell",
+      "tags": [
+        "node",
+        "studio",
+        "eslint",
+        "cli"
+      ]
+    },
+    {
+      "id": "ERR-026",
+      "date": "2026-11-27",
+      "project": "channel-stats-zzzzvvvv",
+      "area": "audio",
+      "severity": "low",
+      "title": "alimiter limit بياخد خطية مش dB",
+      "symptom": "ffmpeg رمى Value -1.000000 for parameter 'limit' out of range [0.0625 - 1]",
+      "cause": "خانة limit في alimiter بين 0.0625 و1 (خطية) مش ديسيبلز زي loudnorm TP",
+      "fix": "استخدم limit=0.891 (=-1.0dB) أو احسب 10^(dB/20)",
+      "commands": [
+        "ffmpeg -af alimiter=limit=0.891"
+      ],
+      "prevention": "أي معامل في فلاتر ffmpeg: اتأكد من وحدته (linear vs dB) قبل الكتابة",
+      "tags": [
+        "ffmpeg",
+        "audio",
+        "limiter"
+      ]
+    },
+    {
+      "id": "ERR-027",
+      "date": "2026-11-29",
+      "project": "saplus-style",
+      "area": "tooling",
+      "severity": "low",
+      "title": "استخراج فريمات من فيديو طويل بطيء جدًا",
+      "symptom": "ffmpeg -vf fps=1/25 على فيديو 457s/1080p قعد دقايق وطلع فريمين بس، والتحليل اتأخر",
+      "cause": "فلاتر fps/select بتفك كل فريمات الفيديو الأول قبل الفلترة، فبتستهلك CPU ووقت على الفيديو الطويل",
+      "fix": "استخدم fast seek: -ss <time> قبل -i مع -frames:v 1 لكل نقطة زمنية، واجمعهم في contact sheet بعد كده",
+      "commands": [
+        "ffmpeg -ss 120 -i in.mp4 -frames:v 1 -vf scale=960:-1 out.jpg"
+      ],
+      "prevention": "أي تحليل بصري سريع: فريمات محددة بـ fast seek أولًا؛ سيب الفلترة الكاملة للسكربت الرقمي اللي بيحتاج كل الفريمات",
+      "tags": [
+        "ffmpeg",
+        "frames",
+        "analysis"
+      ]
+    },
+    {
+      "id": "ERR-028",
+      "date": "2026-12-02",
+      "project": "amazon-ergo-saplus",
+      "area": "tools",
+      "severity": "medium",
+      "title": "faster-whisper بيفشل مع av الجديد ورسالة metadata_errors",
+      "symptom": "transcribe(path) بيرمي TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+      "cause": "إصدار PyAV الجديد شال بارامتر metadata_errors اللي faster-whisper بيتوقعه",
+      "fix": "حوّل الصوت بـ ffmpeg لـ 16k mono wav، اقرأه بـ wave + numpy، ومرّر الـ ndarray لـ transcribe بدل المسار",
+      "commands": [
+        "ffmpeg -ar 16000 -ac 1 in.wav out.wav",
+        "python3 -c \"import wave,numpy\""
+      ],
+      "prevention": "في أي تفريغ: ffmpeg -ar 16000 -ac 1 ثم numpy فloat32؛ متعتمدش على decode_audio",
+      "tags": [
+        "whisper",
+        "transcribe",
+        "pyav"
+      ]
+    },
+    {
+      "id": "ERR-029",
+      "date": "2026-12-02",
+      "project": "amazon-ergo-saplus",
+      "area": "tools",
+      "severity": "medium",
+      "title": "faster-whisper بيفشل مع av الجديد ورسالة metadata_errors",
+      "symptom": "transcribe(path) بيرمي TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+      "cause": "إصدار PyAV الجديد شال بارامتر metadata_errors اللي faster-whisper بيتوقعه",
+      "fix": "حوّل الصوت بـ ffmpeg لـ 16k mono wav، اقرأه بـ wave + numpy، ومرّر الـ ndarray لـ transcribe بدل المسار",
+      "commands": [
+        "ffmpeg -ar 16000 -ac 1 in.wav out.wav"
+      ],
+      "prevention": "في أي تفريغ: ffmpeg -ar 16000 -ac 1 ثم numpy float32؛ متعتمدش على decode_audio",
+      "tags": [
+        "whisper",
+        "transcribe",
+        "pyav"
+      ]
+    },
+    {
+      "id": "ERR-030",
+      "date": "2026-12-02",
+      "project": "amazon-ergo-saplus",
+      "area": "layout",
+      "severity": "high",
+      "title": "خطين عربيين في KeywordTitle بيركبوا فوق بعض",
+      "symptom": "السطر التاني في العنوان بيغطي نزلة السطر الأول (الحجم / اللي جواه)",
+      "cause": "lineHeight 1.12 من غير مسافة بين السطور، والخط العربي نزوله أعمق من اللاتيني",
+      "fix": "أضف marginTop للأسطر بعد الأول = 0.14 × حجم العنوان في kit.tsx",
+      "commands": [
+        "npx remotion still AmazonErgo-SAplus out/t.png --frame=400"
+      ],
+      "prevention": "أي عنوان عربي من سطرين: اختبر ستِل قبل ما تكمل",
+      "tags": [
+        "typography",
+        "title",
+        "overlap"
+      ]
+    },
+    {
+      "id": "ERR-031",
+      "date": "2026-12-02",
+      "project": "amazon-ergo-saplus",
+      "area": "content",
+      "severity": "medium",
+      "title": "لوجو القناة ظهر في الهوك قبل مشهد الاشتراك",
+      "symptom": "المستخدم شاف اللوجو في أول ثانية وقال إنه مكانه غلط قبل ما نقول اشتركوا",
+      "cause": "خطة قديمة كانت بتحط اللوجو في 3 مواضع؛ المستخدم عايزه مع الاشتراك والخاتمة بس",
+      "fix": "شيل اللوجو من الهوك — أول ظهور ليه في مشهد CTA",
+      "commands": [],
+      "prevention": "أي لوجو/CTA: اتأكد من المواضع مع المستخدم قبل الرندر",
+      "tags": [
+        "logo",
+        "cta",
+        "brand"
+      ]
+    },
+    {
+      "id": "ERR-032",
+      "date": "2026-12-02",
+      "project": "amazon-ergo-saplus",
+      "area": "render",
+      "severity": "high",
+      "title": "عرض ستِل قديم بعد تغيير التايم لاين",
+      "symptom": "المستخدم شاف فريم فيه الهوك القديم واللوجو، وظن إن الكود الحالي غلط",
+      "cause": "الستِل اتولد قبل إعادة بناء التايم لاين وفضل في out/ بنفس الاسم",
+      "fix": "امسح stills القديمة وأعد الرندر بعد أي تغيير في timing أو المشاهد",
+      "commands": [
+        "rm -f out/*.png"
+      ],
+      "prevention": "كل تغيير تايم لاين = rm out/*.png ثم رندر فريمات التأكيد",
+      "tags": [
+        "render",
+        "stills",
+        "cache"
+      ]
+    },
+    {
+      "id": "ERR-033",
+      "date": "2026-12-02",
+      "project": "amazon-ergo-saplus",
+      "area": "audio",
+      "severity": "high",
+      "title": "تعليق صوتي وصل ملف واحد بدل 9 ملفات مشاهد",
+      "symptom": "مجلد original فاضي، والملف الكامل في جذر المشروع باسم عربي",
+      "cause": "اختلاف بين خطة التسجيل (ملف لكل مشهد) وطريقة المستخدم (تسجيل متصل)",
+      "fix": "اقرأ أي ملف صوت موجود، حدد السكوتات بـ silencedetect، وأعد بناء حدود المشاهد على الكلام الحقيقي",
+      "commands": [
+        "ffmpeg -i vo.wav -af silencedetect=noise=-32dB:d=0.25 -f null -"
+      ],
+      "prevention": "قبل ما تحسب أي تايم لاين: ls على public/voiceover + ffprobe + silencedetect",
+      "tags": [
+        "vo",
+        "timing",
+        "silence"
+      ]
+    },
+    {
+      "id": "ERR-034",
+      "date": "2026-12-02",
+      "project": "amazon-ergo-saplus",
+      "area": "content",
+      "severity": "medium",
+      "title": "صياغة عربية مكسّرة في عنوان إحصائية",
+      "symptom": "عنوان «أول مفتوح أمريكيًا» مش عربي سليم والمستخدم رفضه",
+      "cause": "ترجمة حرفية للادعاء (first US open-weights) بدل صياغة مصرية طبيعية",
+      "fix": "«الأول في أمريكا / بين المفتوحة» + الرقم في الكارت",
+      "commands": [],
+      "prevention": "أي ادعاء ترتيب: اكتبه بجملة مصرية كاملة واقرأها بصوت عالي قبل الرندر",
+      "tags": [
+        "copy",
+        "arabic",
+        "claims"
+      ]
+    },
+    {
+      "id": "ERR-035",
+      "date": "2026-12-02",
+      "project": "amazon-ergo-saplus",
+      "area": "layout",
+      "severity": "high",
+      "title": "نص الوحدة بيتقص جوه كارت الإثبات",
+      "symptom": "«شغّالين وقت الرد» كانت بتظهر «شغّالين وقت ال» — آخر كلمة مقطوعة",
+      "cause": "عمود الرقم عرضه محدود بعرض «55B»، والنص العربي الزايد بيرمي برّه ويتقص عند حد الكارت الداخلي (overflow:hidden)",
+      "fix": "flex: 0 0 320px + minWidth 320 لعمود الرقم، وwhiteSpace nowrap للوحدة",
+      "commands": [
+        "npx remotion still AmazonErgo-SAplus out/t.png --frame=320"
+      ],
+      "prevention": "أي صف فيه رقم + وحدة: اختبر أطول وحدة نصية على حدة قبل الرندر",
+      "tags": [
+        "layout",
+        "overflow",
+        "arabic"
+      ]
+    },
+    {
+      "id": "ERR-036",
+      "date": "2026-12-02",
+      "project": "amazon-ergo-saplus",
+      "area": "content",
+      "severity": "high",
+      "title": "ادعاء «أول موديل كودينج من أمازون» مش في الصوت",
+      "symptom": "الكارت كتب «أول موديل كودينج من أمازون» بينما التعليق بيقول «موديل جديد اسمه Ergo» بس",
+      "cause": "إضافة تفسير من عندي على الكلام بدل الالتزام بالنص المسجّل",
+      "fix": "اتشال «أول» — بقى «موديل كودينج من أمازون»",
+      "commands": [],
+      "prevention": "أي كلمة زيادة على التعليق: لازم تكون حقيقة مؤكدة وموجودة في السكربت",
+      "tags": [
+        "copy",
+        "claims",
+        "trust"
+      ]
+    },
+    {
+      "id": "ERR-037",
+      "date": "2026-12-03",
+      "project": "ai-multiplier-saplus",
+      "area": "tooling",
+      "severity": "high",
+      "title": "SA_FX.fastMotion مستخدم في kit.motion وغير معرّف في التوكنات",
+      "symptom": "tsc/bundler بيرمي خطأ إن fastMotion مش موجود على SA_FX، أو الحركة بتبقى undefined وقت الـ render",
+      "cause": "ملف SA+ Motion FX Pack بينادي SA_FX.fastMotion.durationFrames/distancePx لكن بلوك fastMotion نفسه مش متضاف في نسخة التوكنات المنسوخة للمشروع",
+      "fix": "اتضاف بلوك fastMotion كامل (ramp/slide/whip/maxPerScene/gapFrames) في src/saplus/kit.motion.tsx مطابق لـ style.saplus.motion.tokens.json",
+      "commands": [],
+      "prevention": "قبل نسخ kit.motion لأي مشروع: قارن كل SA_FX.<key> المستخدمة مع المفاتيح المعرّفة (grep -o) وصلّح الفرق فورًا، وبعدها npx tsc --noEmit",
+      "tags": [
+        "saplus",
+        "kit.motion",
+        "typescript",
+        "tokens"
+      ]
+    },
+    {
+      "id": "ERR-038",
+      "date": "2026-12-03",
+      "project": "ai-multiplier-saplus",
+      "area": "audio",
+      "severity": "medium",
+      "title": "بيد الموسيقى اتبنى 134s بالغلط لأن TOTAL_FRAMES كان معادلة مش رقم",
+      "symptom": "normalize-audio.mjs بيقول «بيد موسيقى 134.0s» رغم إن الفيديو 48.3s، والموسيقى أطول من اللازم بكتير",
+      "cause": "السكربت بيقرأ TOTAL_FRAMES بـ regex رقم صريح، ولما الحساب اتحول لـ Math.max/تعبير مرتجعش match فاستخدم fallback 134s بصمت",
+      "fix": "TOTAL_FRAMES اتكتب رقم صريح 1449 (12 lead + 1401 voice + 36 tail) وأعدنا npm run audio فطلع البيد 48.3s",
+      "commands": [
+        "npm run audio",
+        "ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 public/music/B-ambient-bed.wav"
+      ],
+      "prevention": "أي سكربت بيقرأ من timing.ts بالـ regex: لازم constant رقمي صريح + تشيك على طول البيد بعد التوليد (ffprobe) إنه ≥ طول الفيديو",
+      "tags": [
+        "audio",
+        "timing",
+        "scripts",
+        "regex"
+      ]
+    },
+    {
+      "id": "ERR-039",
+      "date": "2026-12-03",
+      "project": "ai-multiplier-saplus",
+      "area": "audio",
+      "severity": "medium",
+      "title": "ملف الرندر طلع -19 LUFS رغم إن التعليق متطبّع -14",
+      "symptom": "بعد الرندر، loudnorm على الماستر بيقيس Input Integrated -19.2 LUFS وTrue Peak -0.6 dBTP",
+      "cause": "التعليق لوحده -14 LUFS، لكن بعد خلط الموسيقى المخفوضة والـSFX والـducking الطاقة الكلية للبرنامج بتنزل؛ والـTP العالي بيمنع رفع الجين البسيط",
+      "fix": "Mastering بـ ffmpeg: loudnorm=I=-12.5:TP=-1.2:LRA=5 مع -c:v copy (قياس فعلي: -14.1 LUFS / -1.0 dBTP) وتأكيد إن الصوت لسه متزامن مع الصورة (cross-correlation: بداية الكلام 1.4s زي المتوقع)",
+      "commands": [
+        "ffmpeg -i out/final.mp4 -af ebur128=peak=true:framelog=quiet -f null -",
+        "ffprobe -v error -show_entries format=duration out/final.mp4"
+      ],
+      "prevention": "قِس الماستر النهائي دايمًا بـ ebur128 (framelog=quiet) بعد الرندر، واختبر الـsync بـ cross-correlation لو استخدمت loudnorm",
+      "tags": [
+        "audio",
+        "mastering",
+        "loudnorm",
+        "export"
+      ]
+    },
+    {
+      "id": "ERR-040",
+      "date": "2026-12-04",
+      "project": "stickman-tutorial-16x9",
+      "area": "content",
+      "severity": "medium",
+      "title": "توليد الصوت من Google AI Studio مش ChatGPT",
+      "symptom": "التعليق الصوتي في السكربت كان بيقول إن ChatGPT هو اللي بيقرأ الصوت",
+      "cause": "ChatGPT بيكتب السكربت فقط، وتوليد الصوت بيتم من Google AI Studio Text-to-Speech — أدوات مختلفة",
+      "fix": "تصحيح المشهد 6 لأربع أدوات، والمشهد 23 لنسب التوليد الصوتي لـGoogle AI Studio TTS",
+      "commands": [],
+      "prevention": "أي أداة مذكورة في السكربت: اتأكد من دورها بالظبط مع المستخدم قبل كتابة التعليق",
+      "tags": [
+        "content",
+        "tools",
+        "voiceover"
+      ]
+    },
+    {
+      "id": "ERR-041",
+      "date": "2026-12-12",
+      "project": "3-dev-sites-saplus",
+      "area": "visual",
+      "severity": "high",
+      "title": "ووترمارك «SA+ | ستايل» في آخر الشورت — اتحذف واللوجو بقى الختام",
+      "symptom": "المستخدم لاحظ كلمة «SA+ | ستايل» أسفل الفيديو في الختام وطلب شيلها نهائيًا ومنع رجوعها، وطلب لوجو القناة في آخر لقطة.",
+      "cause": "ProgressLine في saplus/kit.tsx كان بيطبع ووترمارك نصي افتراضي أسفل شريط التقدم، والكيت ماكانش بيفرّق بين ووترمارك البراند ولوجو القناة المطلوب.",
+      "fix": "حذف عنصر الووترمارك من ProgressLine (شريط التقدم فقط)، وإضافة ChannelLogo في SceneOutro يعرض public/logo.png بحلقة كريمية وجلو برتقالي مع حركة pop، ونقل جملة «نشوفك في الفيديو الجاي» تحته. وإضافة قاعدة 13 في AGENTS.md تمنع الووترمارك نهائيًا وتجعل اللوجو هو نهاية الفيديو.",
+      "commands": [
+        "npx tsc --noEmit",
+        "npx remotion still DevSites3-SAplus out/stills/f890.png --frame=890"
+      ],
+      "prevention": "أي ووترمارك افتراضي في الكيت يكون opt-in مش opt-out؛ النهاية الافتراضية = شريط تقدم + لوجو القناة فقط. أي طلب براندنج جديد يتسجل كقاعدة في AGENTS.md قبل التنفيذ.",
+      "tags": [
+        "branding",
+        "outro",
+        "wordmark",
+        "logo",
+        "kit"
+      ]
+    },
+    {
+      "id": "ERR-042",
+      "date": "2026-12-12",
+      "project": "3-dev-sites-saplus",
+      "area": "render",
+      "severity": "high",
+      "title": "الرندر اتلغى بعد restart وخلّف MP4 صفر بايت",
+      "symptom": "بعد restart للسيرفر أثناء التصدير، أمر الرندر رجع cancelled وملف out/3-dev-sites-saplus.mp4 كان 0 بايت، وffprobe طلع moov atom not found.",
+      "cause": "الرندر كان شغال في الخلفية واتقطع مع restart السيرفر قبل ما يكمل الفريمات ويكتب الـmoov atom؛ وجود اسم الملف مش دليل إن الملف سليم.",
+      "fix": "امسح الملف الفاضي، أعد الرندر كامل في الخلفية، وبعدها تحقق بـ ffprobe من المدة والتراكات وحجم الملف قبل تطبيع الصوت.",
+      "commands": [
+        "ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/final.mp4",
+        "npx remotion render DevSites3-SAplus out/final.mp4 --overwrite"
+      ],
+      "prevention": "أي تصدير: تأكد إن الحالة completed + حجم الملف أكبر من صفر + ffprobe شغال قبل التسليم؛ ما تعتبرش وجود الملف كفاية.",
+      "tags": [
+        "render",
+        "background",
+        "restart",
+        "mp4",
+        "ffprobe"
+      ]
+    },
+    {
+      "id": "ERR-043",
+      "date": "2026-12-13",
+      "project": "ai-wrong-use-saplus",
+      "area": "style",
+      "severity": "high",
+      "title": "ووترمارك «SA+ | ستايل» ظهر في الفيديو رغم إن الووترمارك السفلي كان متشال",
+      "symptom": "فريمات الشورت طلعت وفيها تاج «● SA+ | ستايل» أعلى الشاشة (top 250) في المشهد الأول والخاتمة — المستخدم كان طالب من أكتر من مرة إن اسم الستايل ميبانش خالص في الفيديو.",
+      "cause": "الووترمارك السفلي كان اتشال من ProgressLine، لكن مكوّن BrandTag وخاصية brand في SceneShell فضلوا موجودين في SA+/kit.tsx كـ opt-in. المشروع الجديد استخدم <SceneShell brand ...> في S1 والخاتمة، فالتاج رجع يظهر من غير ما حد ياخد باله.",
+      "fix": "حذف مكوّن BrandTag بالكامل + خاصية brand من SceneShell في SA+/kit.tsx (فحذف الاستخدام بقى خطأ build). حذف استخدام brand من كل المشاهد، وتغيير نسخة المشروع في src/saplus/kit.tsx. تحديث STYLE.md §9.1 و SA+/recipe.md (E2 + الليوت + QA + الممنوعات) و style.saplus.tokens.json (brandTag/wordmark = removed + noBrandWatermark).",
+      "commands": [
+        "grep -rn \"SA+\\|ستايل\\|BrandTag\" src/",
+        "npx tsc --noEmit"
+      ],
+      "prevention": "قاعدة AGENTS.md 13 بقت تمنع أي ظهور لـ «SA+» أو «ستايل» أو أي ووترمارك براندنج في أي فريم، وبوابة إلزامية قبل أي render: grep -rn \"SA+\\|ستايل\\|BrandTag\" src/ = صفر نتيجة (غير التعليقات). أي عنصر براندنج لازم يكون opt-in صريح بطلب من المستخدم، والافتراضي = شاشة نظيفة. الاستثناء الوحيد: لوجو القناة public/logo.png في الخاتمة لو المستخدم طلبه.",
+      "tags": [
+        "brandtag",
+        "watermark",
+        "style",
+        "kit",
+        "qa"
+      ]
+    },
+    {
+      "id": "ERR-044",
+      "date": "2026-12-13",
+      "project": "ai-wrong-use-saplus",
+      "area": "typography",
+      "severity": "high",
+      "title": "تراكب سطور العنوان العربي + أندرلاين بيقطع ذيول الحروف (Cairo)",
+      "symptom": "في مشاهد العنوان بسطرين، السطر التاني كان بيركب على ذيول السطر الأول (خصوصًا «مش بتبرمج / بتعتمد») وسطر «وافهم اللي بيعمله» طلع قريب من حافة الشاشة. كمان الخط البرتقالي (الأندرلاين) كان بيمشي فوق ذيول حروف زي ر/س/ة/ج ويقطعها.",
+      "cause": "lineHeight 1.02 + marginTop 0.16×حجم السطر = مسافة خط أساس 1.18× بس، وده أقل من ارتفاع حبر Cairo (صعود + هبوط ≈ 1.3–1.4×). والأندرلاين كان bottom: -12 ثابت لكل المقاسات، فكان بيقع جوه منطقة ذيول الحروف في العناوين الكبيرة.",
+      "fix": "KeywordTitle: lineHeight 1.1 + marginTop 0.42×حجم السطر التاني = مسافة خط أساس 1.52×، وUnderline بقى بياخد size ويقع على bottom = -0.20×حجم الخط. اتحدّثت قيم التوكنات (baselineDistanceEm 1.52 / underlineOffsetEm 0.20) وrecipe E5.",
+      "commands": [
+        "npx tsc --noEmit",
+        "npx remotion still WrongUseAI-SAplus out/check.png --frame=580"
+      ],
+      "prevention": "أي عنوان متعدد السطور في ستايل عربي لازم مسافة خط الأساس ≥ 1.5×حجم السطر الأصغر، وأي أندرلاين/ديكور تحت النص لازم offset نسبي (em) مش بكسل ثابت. قبل التسليم: فريم لكل مشهد عنوان + قياس بكسل (PIL) للتأكد إن فيه فجوة ink بين السطرين ≥ 12px.",
+      "tags": [
+        "arabic",
+        "typography",
+        "overlap",
+        "underline",
+        "cairo"
+      ]
+    },
+    {
+      "id": "ERR-045",
+      "date": "2026-12-13",
+      "project": "ai-wrong-use-saplus",
+      "area": "branding",
+      "severity": "medium",
+      "title": "الخاتمة طلعت من غير لوجو القناة — الماسكوت مكانش بديل كافي",
+      "symptom": "آخر الفيديو كان فيه ماسكوت + اسم Stickory Lab + CTA، لكن لوجو القناة الحقيقي (public/logo.png) مش ظاهر خالص، مع إن الملف موجود في المشروع.",
+      "cause": "مكوّن kit ماكانش فيه ChannelLogo أصلًا، وقالب الخاتمة كان بيستخدم MascotOrb، فمحدش استدعى اللوجو. التوكنات كمان ماكانش فيها spec للوجو.",
+      "fix": "إضافة ChannelLogo في SA+/kit.tsx (قص دائري + حلقة كريمية + hairline برتقالي + هالة + pop 14f + kenBurns) واستخدامه في S11 عند top 400 مع delay 4، مع تحريك الاسم/السطر/CTA تحته. إضافة assets/logo.png للقاعدة.",
+      "commands": [
+        "ffprobe -v error -show_entries format=duration out/final/wrong-use-ai-saplus.mp4",
+        "npx tsc --noEmit"
+      ],
+      "prevention": "الخاتمة الافتراضية في القاعدة = ChannelLogo + اسم القناة + سطر واحد + CTA واحد (tokens#/texts/outro). أضف بند QA: اللوجو ظاهر مع جملة المتابعة لحد آخر فريم. أي مشروع فيه public/logo.png لازم يستخدمه — مش ماسكوت بديل.",
+      "tags": [
+        "logo",
+        "outro",
+        "branding",
+        "kit"
+      ]
+    },
+    {
+      "id": "ERR-046",
+      "date": "2026-12-14",
+      "project": "programmer-salaries-2026-saplus",
+      "area": "audio",
+      "severity": "medium",
+      "title": "loudnorm ثنائي التمرير بيوقف عند -15.25 LUFS وثنائي بيعدي True Peak",
+      "symptom": "بعد تسريع التعليق لـ60s وتطبيع loudnorm بتمرينتين طلع الصوت -15.25 LUFS (المطلوب -14) وTrue Peak -0.82 قريب من الحد",
+      "cause": "كسب +9dB اللازم بيخلي الذروة تتعدى -1dBTP فالlinear بيتراجع؛ والـalimiter العادي على 48kHz بيعدي الذروة بين العينات (TP +0.33 رغم sample peak -1dB)",
+      "fix": "ارفع للصوت volume لحد -14.1 ثم limiter upsampled: aresample=192000,alimiter=limit=0.871,aresample=48000 — النتيجة -14.08 LUFS / TP -1.19 dBTP بالظبط",
+      "commands": [
+        "ffmpeg -af loudnorm=I=-14:TP=-1.0:LRA=7:print_format=json"
+      ],
+      "prevention": "لما TP يمنع loudnorm من الوصول للهدف: gain + oversampled limiter (192k) مش alimiter عادي، وقِس بـ loudnorm print_format=json",
+      "tags": [
+        "loudnorm",
+        "true-peak",
+        "voiceover"
+      ]
+    },
+    {
+      "id": "ERR-047",
+      "date": "2026-12-14",
+      "project": "programmer-salaries-2026-saplus",
+      "area": "tooling",
+      "severity": "medium",
+      "title": "faster-whisper-base بيوقف التفريغ عند 30s على ملف 60s",
+      "symptom": "تفريغ ملف التعليق المسرّع (60s) بـ faster-whisper base وقف عند سيجمنت 30.12s ورجع 12 سيجمنت بس رغم إن الصوت 960000 عينة (60s)",
+      "cause": "الموديل الصغير على صوت مسرّع 1.35x بيخلص توليد مبكر (EOT) في نص الملف من غير خطأ",
+      "fix": "قسّم الصوت نصين: ffmpeg -ss 28 قبل -i للنص التاني، وفرّغ كل نص لوحده مع إضافة offset للطوابع — اكتمل التفريغ بحدود دقيقة لكل رقم",
+      "commands": [
+        "ffmpeg -ss 28 -i vo.wav -f s16le -ac 1 -ar 16000 -"
+      ],
+      "prevention": "لو التفريغ وقف قبل نهاية الملف: قسّم الملف أجزاء 30s وفرّغ كل جزء لوحده، وقارن مجموع السيجمنتات بمدة الملف",
+      "tags": [
+        "whisper",
+        "transcription",
+        "timing"
+      ]
+    },
+    {
+      "id": "ERR-048",
+      "date": "2026-12-14",
+      "project": "programmer-salaries-2026-saplus",
+      "area": "layout",
+      "severity": "medium",
+      "title": "نص CompareSplit النشط غير مقروء + كولآوت بيغطي تسميات المخطط",
+      "symptom": "في ستيل المقارنة نص بانل مصر كان غامق (cardText) على بانل نشط غامق فمش مقروء، وكولآوت السينيور كان مغطي تسميات أعمدة المخطط الدرجي",
+      "cause": "بانل CompareSplit النشط في SA+ خلفيته غامقة rgba(240,122,42,0.08) على السلايت مش كريمي — نص cardText الغامق لا ينفع عليه؛ والكولآوت عند top=1150 بيتداخل مع أسفل كارت الإثبات (ينتهي 1216)",
+      "fix": "نص البانل النشط بقى SA.colors.text الكريمي، والكولآوت اتنقل تحت الكارت top=1245 مع pointer=up",
+      "commands": [],
+      "prevention": "أي محتوى جوه ComparePanel النشط: نص كريمي فاتح دايمًا؛ والكولآوت يتحط بعد نهاية الكارت بمسافة ولا يغطي تسميات المخططات",
+      "tags": [
+        "compare",
+        "callout",
+        "contrast"
+      ]
+    },
+    {
+      "id": "ERR-049",
+      "date": "2026-12-14",
+      "project": "programmer-salaries-2026-saplus",
+      "area": "tooling",
+      "severity": "high",
+      "title": "SA+/kit.motion.tsx الأصلي ناقصه fastMotion رغم درس ERR-037",
+      "symptom": "بعد نسخ SA+/kit.motion.tsx الرسمي من ملفات الستايل؛ SA_FX.fastMotion المستخدم في SpeedRamp/speedRamp غير معرّف (نفس ERR-037)",
+      "cause": "البلوك اتضاف قبل كده في نسخة مشروع ai-multiplier بس الملف المصدر SA+/kit.motion.tsx في النمط نفسه تفضل ناقص",
+      "fix": "اتضاف بلوك fastMotion كامل (ramp/slide/whip/maxPerScene/gapFrames) مطابق لـ style.saplus.motion.tokens.json في نسخة المشروع",
+      "commands": [],
+      "prevention": "أصلح المصدر SA+/kit.motion.tsx نفسه في النمط الأساسي، وقارن كل SA_FX.* مستخدمة مع المعرّفة قبل أي نسخ",
+      "tags": [
+        "saplus",
+        "kit.motion",
+        "tokens"
+      ]
+    },
+    {
+      "id": "ERR-050",
+      "date": "2026-12-16",
+      "project": "ssplus-demo",
+      "area": "remotion",
+      "severity": "low",
+      "title": "خطأ Can't resolve '../style/fonts' في مشروع Remotion جديد",
+      "symptom": "الرندر/الستوديو يفشل: Module not found: Can't resolve '../style/fonts' in '<project>/src'",
+      "cause": "ملف Root.tsx جوه src/ استورد '../style/fonts' (مسار بيطلع برّه src) بدل './style/fonts' لأن ملفات الخطوط متنسخة في src/style/",
+      "fix": "عدّل الاستيراد في src/Root.tsx إلى import './style/fonts' وتأكد أن src/style/fonts.ts + fonts.data.ts موجودين",
+      "commands": [
+        "npx tsc --noEmit",
+        "npx remotion still src/index.ts <CompID> out/frame.png --frame=60"
+      ],
+      "prevention": "في أي مشروع جديد: ملفات fonts تتحط في src/style والاستيراد من Root.tsx يكون './style/fonts' — وشغّل npx tsc --noEmit قبل أول still",
+      "tags": [
+        "remotion",
+        "imports",
+        "fonts",
+        "ssplus"
+      ]
+    },
+    {
+      "id": "ERR-051",
+      "date": "2026-12-16",
+      "project": "small-steps-ssplus",
+      "area": "layout",
+      "severity": "medium",
+      "title": "تبديل وضعية الستيك بكروس فيد متداخل بيطلع فيجر مزدوج",
+      "symptom": "في ستيل منتصف التبديل بين الوقوف والجلوس للقراءة ظهر راسان وجسمان شفافان متداخلان (توأم)",
+      "cause": "دخول وضعية الجلوس اتداخل مع خروج وضعية الوقوف لنفس الشخصية في نفس المكان، فالشفافيتان اتجمعوا في فريمات التبديل",
+      "fix": "تسليم متتابع بلا تداخل: الوقوف يخرج كاملًا (outAt 176 + exit 8) وبعدين الجلوس يدخل من 184",
+      "commands": [
+        "npx remotion still SmallSteps-SSPlus out/check/f180.png --frame=180 --scale=0.5"
+      ],
+      "prevention": "أي تبديل وضعية لنفس الفيجر: شيّك بستيل عند منتصف التبديل بالذات، وفضّل التسليم المتتابع على الكروس فيد المتداخل",
+      "tags": [
+        "stick",
+        "transition",
+        "qa"
+      ]
+    }
+  ]
+}
