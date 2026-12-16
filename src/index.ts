@@ -3,17 +3,17 @@ import { Composition, registerRoot } from "remotion";
 import { Scene } from "./Scene";
 
 export const RemotionRoot: React.FC = () => {
-  return (
-    <>
-      <Composition
-        id="MainVideo"
-        component={Scene}
-        durationInFrames={300}
-        fps={30}
-        width={1920}
-        height={1080}
-      />
-    </>
+  return React.createElement(
+    React.Fragment,
+    null,
+    React.createElement(Composition, {
+      id: "MainVideo",
+      component: Scene,
+      durationInFrames: 900,
+      fps: 30,
+      width: 1080,
+      height: 1920,
+    })
   );
 };
 
