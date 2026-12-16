@@ -8,5 +8,11 @@
     "d3-shape": "^3.2.1",
     "lucide-react": "^1.93.0",
     "roughjs": "^4.6.6"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550"
   }
 }
